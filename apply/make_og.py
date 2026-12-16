@@ -44,7 +44,7 @@ def f(size):
 
 # brand line
 d.rectangle([70, 66, 116, 69], fill=GOLD2)
-d.text((132, 52), "꿈잇다 최강본부  ·  영업 파트너 모집", font=f(26), fill=GOLD)
+d.text((132, 52), "제이앤디코퍼레이션  ·  영업 파트너 모집", font=f(26), fill=GOLD)
 
 # headline
 d.text((66, 112), "보증보험 ZERO · 환수 ZERO", font=f(70), fill=WHITE, stroke_width=2, stroke_fill=WHITE)
