@@ -486,7 +486,7 @@
     <p class="hero-sub"><b>초보·경력 무관, 전업·투잡 가능.</b> 보험·가전·생활구독·후불제 여행을 함께 제안합니다.</p>
 
     <a class="cta cta-hero" href="#apply" data-scroll>1분 간편 지원하기 <span>↓</span></a>
-    <p class="hero-note">이름 · 연락처 · 지역만 있으면 접수됩니다.</p>
+    <p class="hero-note">이름 · 연락처만 있으면 접수됩니다.</p>
 
     <ul class="chips">
       <li>보증보험 없음</li>
@@ -516,7 +516,7 @@
           <span class="n">2</span>
           <div>
             <b>지원서 작성</b>
-            <p>이름·연락처·지역만 필수입니다.</p>
+            <p>이름·연락처·지원 분야만 필수입니다.</p>
           </div>
         </li>
         <li>
@@ -802,7 +802,7 @@
     <div class="shell">
       <p class="eyebrow">APPLICATION</p>
       <h2>1분 간편 지원서</h2>
-      <p class="lead">필수는 네 칸입니다. 나머지는 상담에서 함께 정리합니다.</p>
+      <p class="lead">필수는 세 칸입니다. 나머지는 상담에서 함께 정리합니다.</p>
 
       <div class="form-card" id="formCard">
         <form id="applyForm" novalidate>
@@ -816,12 +816,6 @@
             <label for="fPhone">휴대폰 번호<span class="req">필수</span></label>
             <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="예) 010-1234-5678" inputmode="tel" enterkeyhint="next">
             <p class="err" id="ePhone"></p>
-          </div>
-
-          <div class="field" id="fRegionWrap">
-            <label for="fRegion">거주 / 희망 활동 지역<span class="req">필수</span></label>
-            <input id="fRegion" name="region" type="text" placeholder="예) 서울 강남구 / 대구 수성구" enterkeyhint="next">
-            <p class="err" id="eRegion"></p>
           </div>
 
           <div class="field" id="fTypeWrap">
@@ -862,7 +856,7 @@
               <span>개인정보 수집·이용에 동의합니다.<span class="req">필수</span></span>
             </label>
             <p class="consent-detail">
-              <b>수집 항목</b> — 성명·휴대폰 번호·거주/희망 활동 지역·지원 분야(필수), 활동 방식·현재 직업/경력·궁금한 점(선택)<br>
+              <b>수집 항목</b> — 성명·휴대폰 번호·지원 분야(필수), 활동 방식·현재 직업/경력·궁금한 점(선택)<br>
               <b>이용 목적</b> — 지원서 접수, 본인 확인, 미팅 일정 안내<br>
               <b>보유 기간</b> — 접수일로부터 90일 보관 후 파기<br>
               동의를 거부할 수 있으며, 거부 시 지원 접수가 어렵습니다.
@@ -940,9 +934,6 @@
     if (!/^01[016789][0-9]{7,8}$/.test(d)) { setErr('fPhoneWrap', 'ePhone', '휴대폰 번호를 정확히 입력해 주세요. 예) 010-1234-5678'); ok = false; }
     else setErr('fPhoneWrap', 'ePhone', '');
 
-    if ($('fRegion').value.trim().length < 2) { setErr('fRegionWrap', 'eRegion', '거주 또는 희망 활동 지역을 입력해 주세요.'); ok = false; }
-    else setErr('fRegionWrap', 'eRegion', '');
-
     var type = form.querySelector('input[name="type"]:checked');
     if (!type) { setErr('fTypeWrap', 'eType', '전업 / 투잡 중 하나를 선택해 주세요.'); ok = false; }
     else setErr('fTypeWrap', 'eType', '');
@@ -982,11 +973,11 @@
   });
 
   /* clear errors while typing */
-  ['fName', 'fPhone', 'fRegion'].forEach(function (id) {
+  ['fName', 'fPhone'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
     el.addEventListener('input', function () {
-      var map = { fName: ['fNameWrap', 'eName'], fPhone: ['fPhoneWrap', 'ePhone'], fRegion: ['fRegionWrap', 'eRegion'] };
+      var map = { fName: ['fNameWrap', 'eName'], fPhone: ['fPhoneWrap', 'ePhone'] };
       setErr(map[id][0], map[id][1], '');
     });
   });
@@ -1111,7 +1102,6 @@
     var way = wayEl ? wayEl.value : '';
     var name = $('fName').value.trim();
     var phone = prettyPhone($('fPhone').value.trim());
-    var region = $('fRegion').value.trim();
     var career = $('fCareer').value.trim();
     var ask = $('fAsk').value.trim();
 
@@ -1120,12 +1110,11 @@
 
     var payload = {
       access_key: ACCESS_KEY,
-      subject: '【제이앤디 파트너 지원】' + name + ' / ' + type + ' / ' + region,
+      subject: '【제이앤디 파트너 지원】' + name + ' / ' + type,
       from_name: '제이앤디 파트너 지원서',
       botcheck: false,
       '성명': name,
       '휴대폰': phone,
-      '거주/희망지역': region,
       '지원분야': type,
       '활동 방식': way || '(미기재)',
       '현재 직업·경력': career || '(미기재)',
@@ -1145,8 +1134,8 @@
         var ok = r.data && (r.data.success === true || r.data.success === 'true');
         if (r.ok && ok) {
           doneSummary.innerHTML =
-            '<b>' + escapeHtml(name) + '</b> · ' + escapeHtml(type) + (way ? ' · ' + escapeHtml(way) : '') + ' · ' + escapeHtml(phone) + '<br>' +
-            '지역 ' + escapeHtml(region) + (ask ? '<br>남기신 내용: ' + escapeHtml(ask) : '');
+            '<b>' + escapeHtml(name) + '</b> · ' + escapeHtml(type) + (way ? ' · ' + escapeHtml(way) : '') + ' · ' + escapeHtml(phone) +
+            (ask ? '<br>남기신 내용: ' + escapeHtml(ask) : '');
           card.classList.add('is-done');
           doneBox.classList.add('on');
           doneBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
