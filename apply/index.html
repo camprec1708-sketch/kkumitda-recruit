@@ -233,6 +233,73 @@
   table.cond tr.key td{color:#7a2f13}
   .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.02em;padding:3px 8px;border-radius:6px;background:rgba(199,154,60,.16);color:var(--gold-deep);margin-left:6px;vertical-align:2px}
 
+  /* ---------- compare (일반 vs 제이앤디) ---------- */
+  .cmp-wrap{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 20px 44px -38px rgba(15,29,51,.6)}
+  table.cmp{width:100%;border-collapse:collapse;font-size:13px}
+  table.cmp th,table.cmp td{padding:12px 11px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);line-height:1.55}
+  table.cmp thead th{font-size:11.5px;font-weight:900;letter-spacing:.02em;color:var(--muted);background:var(--ivory);text-align:center}
+  table.cmp thead th:first-child{text-align:left;width:27%}
+  table.cmp thead th.mine{background:var(--navy);color:#fff}
+  table.cmp thead th.mine span{color:var(--gold-2)}
+  table.cmp tbody th{width:27%;font-size:12px;font-weight:800;color:var(--ink-soft);background:var(--ivory);letter-spacing:-.01em}
+  table.cmp td.g{color:#8A94A4;font-weight:600;font-size:12.5px}
+  table.cmp td.mine{background:rgba(199,154,60,.09);color:var(--ink);font-weight:800;font-size:13px}
+  table.cmp td.mine b{display:block;font-weight:900}
+  table.cmp td.mine em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+  table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
+
+  /* ---------- two tracks ---------- */
+  .tracks{display:grid;gap:10px}
+  .track{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .track .badge{
+    display:inline-block;font-size:11px;font-weight:900;letter-spacing:.02em;
+    color:var(--gold-deep);background:rgba(199,154,60,.13);border-radius:7px;padding:4px 9px;margin-bottom:9px;
+  }
+  .track b{display:block;font-size:15.5px;font-weight:900;line-height:1.45}
+  .track p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.65}
+  .track ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
+  .track li{position:relative;padding-left:16px;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .track li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold-deep);font-weight:900;font-size:11.5px}
+  .tracks-note{margin:12px 0 0;font-size:11.5px;color:var(--muted)}
+
+  /* ---------- 30초 진단 ---------- */
+  .diag{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;
+    box-shadow:0 26px 60px -50px rgba(15,29,51,.75);
+  }
+  .dstep+.dstep{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(15,29,51,.14)}
+  .dq{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:9px;line-height:1.4}
+  .dq .dn{
+    flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-size:11.5px;font-weight:900;
+  }
+  .dopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dopt{
+    display:block;width:100%;padding:13px 10px;border-radius:12px;cursor:pointer;text-align:center;
+    border:1px solid rgba(15,29,51,.16);background:var(--ivory);
+    font-size:14px;font-weight:800;color:var(--ink-soft);line-height:1.35;
+    transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .dopt small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px;letter-spacing:-.01em}
+  .dopt[aria-pressed="true"]{border-color:var(--gold);background:rgba(199,154,60,.12);color:var(--ink);box-shadow:0 0 0 3px rgba(199,154,60,.12)}
+  .dresult{
+    margin-top:18px;padding:18px 17px;border-radius:14px;color:#fff;
+    background:linear-gradient(166deg,var(--navy) 0%,var(--navy-3) 100%);
+    border:1px solid rgba(231,200,124,.22);
+  }
+  .dresult[hidden]{display:none}
+  .dresult .dh{display:block;font-size:10.5px;font-weight:900;letter-spacing:.14em;color:var(--gold-2);margin-bottom:7px}
+  .dresult .dt{display:block;font-size:18px;font-weight:900;letter-spacing:-.03em;margin-bottom:6px}
+  .dresult p{margin:0;font-size:13px;line-height:1.72;color:#D7DEEA;font-weight:500}
+  .dresult .dc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+  .dresult .dc li{
+    font-size:11.5px;font-weight:800;color:#fff;border:1px solid rgba(231,200,124,.36);
+    background:rgba(255,255,255,.06);border-radius:100px;padding:4px 10px;white-space:nowrap;
+  }
+  .dresult .ds{display:block;margin-top:12px;font-size:11.5px;color:#9FADC2;line-height:1.6}
+  .diag .cta{margin-top:16px;min-height:54px;font-size:16px}
+  .diag .cta.off{filter:grayscale(.4) brightness(.98);opacity:.9}
+
   /* ---------- products ---------- */
   .prod{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .prod li{
@@ -371,6 +438,10 @@
     .steps{grid-template-columns:repeat(3,1fr)}
     .steps li{flex-direction:column;gap:10px}
     .prod{grid-template-columns:1fr 1fr}
+    .tracks{grid-template-columns:1fr 1fr}
+    table.cmp{font-size:14px}
+    table.cmp th,table.cmp td{padding:14px 16px}
+    table.cmp td.mine{font-size:13.5px}
     .form-card{padding:32px 30px}
     .trust{padding:28px 28px}
   }
@@ -498,8 +569,68 @@
     </div>
   </section>
 
-  <!-- 취급 분야 -->
+  <!-- 일반 구조 vs 제이앤디 -->
   <section class="sec-white">
+    <div class="shell">
+      <p class="eyebrow">WHY JND</p>
+      <h2>일반 영업 구조와 무엇이 다른가요</h2>
+      <p class="lead">같은 일을 해도 정산이 언제 들어오고, 회수 부담을 누가 지느냐가 다릅니다. 한 표로 비교해 두었습니다.</p>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <caption class="sr-only">일반적인 영업 구조와 제이앤디 영업 파트너 조건 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">일반적인 구조</th>
+              <th scope="col" class="mine"><span>제이앤디</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">보증보험</th>
+              <td class="g">가입·보증금 비용이 드는 곳이 있습니다</td>
+              <td class="mine"><b>없음</b><em>보증보험 가입 비용이 없습니다</em></td>
+            </tr>
+            <tr>
+              <th scope="row">환수</th>
+              <td class="g">상품·해지에 따라 수당을 돌려줍니다</td>
+              <td class="mine"><b>전 상품 환수 없음</b><em>수당을 다시 돌려주는 구조가 없습니다</em></td>
+            </tr>
+            <tr>
+              <th scope="row">정산</th>
+              <td class="g">월말·격주 정산이 많습니다</td>
+              <td class="mine"><b>매주 금요일 주급</b><em>한 달을 기다리지 않습니다</em></td>
+            </tr>
+            <tr>
+              <th scope="row">승급</th>
+              <td class="g">실적을 채워야 다음 단계로</td>
+              <td class="mine"><b>디렉터 승급 &amp; 오버라이드</b><em>팀을 운영하는 파트너로 성장합니다</em></td>
+            </tr>
+            <tr>
+              <th scope="row">상품 폭</th>
+              <td class="g">취급 상품이 하나로 한정되기 쉬움</td>
+              <td class="mine"><b>보험 · 가전 · 생활구독 · 렌탈 · 상조</b><em>후불제 여행(트래블뱅크 크루즈·골프) · 헬스케어까지 함께 제안합니다</em></td>
+            </tr>
+            <tr>
+              <th scope="row">영업 방식</th>
+              <td class="g">상담부터 계약까지 혼자 해결</td>
+              <td class="mine"><b>직접 상담 · 고객 연결 두 트랙</b><em>내 상황에 맞는 방식으로 시작합니다</em></td>
+            </tr>
+            <tr>
+              <th scope="row">모집물·자료</th>
+              <td class="g">직접 만들어야 합니다</td>
+              <td class="mine"><b>SNS 콘텐츠 · AI 제작 지원</b><em>파트너가 쓸 모집물과 상담 자료를 함께 만듭니다</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prod-note">‘일반적인 구조’는 업계에서 흔한 방식을 정리한 것이며 회사·상품마다 다릅니다. 기본금은 없고 수익은 실적에 따른 수수료로 정산됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 취급 분야 -->
+  <section>
     <div class="shell">
       <p class="eyebrow">WHAT YOU OFFER</p>
       <h2>무엇을 제안하나요</h2>
@@ -535,6 +666,39 @@
         </li>
       </ul>
       <p class="prod-note">개별 상품의 보험료·보장금액·세부 조건은 금융소비자보호법상 상품광고에 해당해 이 페이지에 표기하지 않습니다. 자세한 조건은 상담에서 안내합니다.</p>
+    </div>
+  </section>
+
+  <!-- 투트랙 -->
+  <section class="sec-white">
+    <div class="shell">
+      <p class="eyebrow">TWO TRACKS</p>
+      <h2>상담이 편하면 직접, 아니면 연결부터</h2>
+      <p class="lead">같은 상품을 두 가지 방식으로 제안합니다. 상담이 적성에 맞으면 직접 하고, 부담되면 고객 연결부터 시작하시면 됩니다.</p>
+
+      <div class="tracks">
+        <div class="track">
+          <span class="badge">TRACK 1</span>
+          <b>직접 상담 · 판매</b>
+          <p>상품을 익혀 직접 상담하고 판매합니다. 상담 흐름과 설명 스크립트를 같이 익힙니다.</p>
+          <ul>
+            <li>상품 한 장 읽기부터 시작</li>
+            <li>첫 상담 3분 스크립트 안내</li>
+            <li>상담 · 계약 진행을 직접 맡음</li>
+          </ul>
+        </div>
+        <div class="track">
+          <span class="badge">TRACK 2</span>
+          <b>고객 연결 중심</b>
+          <p>상담이 부담되면 아는 고객만 연결하세요. 상담과 계약 진행은 담당자가 함께합니다.</p>
+          <ul>
+            <li>연결한 고객 정보를 담당자에게 전달</li>
+            <li>상담 · 계약 진행은 담당자와 함께</li>
+            <li>본업을 유지하면서 폭을 넓히는 방식</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tracks-note">어느 쪽을 골라도 기본금은 없고, 수익은 실적에 따른 수수료로 정산됩니다. 조건과 수수료 구조는 상담 때 서면으로 다시 확인합니다.</p>
     </div>
   </section>
 
@@ -591,6 +755,37 @@
     </div>
   </section>
 
+  <!-- 30초 맞춤 진단 -->
+  <section>
+    <div class="shell">
+      <p class="eyebrow">30-SECOND CHECK</p>
+      <h2>30초 맞춤 진단</h2>
+      <p class="lead">두 가지만 고르면 맞는 시작 방식을 알려드리고, 고른 값은 바로 아래 1분 지원서에 그대로 들어갑니다.</p>
+
+      <div class="diag" id="diagBox">
+        <div class="dstep">
+          <p class="dq" id="dq1"><span class="dn">1</span>어떤 형태로 시작하시겠어요?</p>
+          <div class="dopts" role="group" aria-labelledby="dq1">
+            <button type="button" class="dopt" data-name="type" data-value="전업" aria-pressed="false">전업<small>하루 대부분을 일에 쓰는 방식</small></button>
+            <button type="button" class="dopt" data-name="type" data-value="투잡" aria-pressed="false">투잡<small>본업과 병행하는 방식</small></button>
+          </div>
+        </div>
+
+        <div class="dstep">
+          <p class="dq" id="dq2"><span class="dn">2</span>선호하는 영업 방식은?</p>
+          <div class="dopts" role="group" aria-labelledby="dq2">
+            <button type="button" class="dopt" data-name="way" data-value="직접 상담·판매" aria-pressed="false">직접 상담 · 판매<small>내가 상담하고 판매</small></button>
+            <button type="button" class="dopt" data-name="way" data-value="고객 연결 중심" aria-pressed="false">고객 연결 중심<small>고객만 연결, 진행은 담당자</small></button>
+          </div>
+        </div>
+
+        <div class="dresult" id="diagResult" aria-live="polite" hidden></div>
+
+        <a class="cta off" href="#apply" data-scroll id="diagCta">1분 간편 지원하기 ↓</a>
+      </div>
+    </div>
+  </section>
+
   <!-- 지원서 -->
   <section id="apply">
     <div class="shell">
@@ -628,6 +823,14 @@
           </div>
 
           <div class="field">
+            <span class="flabel">활동 방식<span class="opt">선택</span></span>
+            <div class="seg">
+              <label><input type="radio" name="way" value="직접 상담·판매"> 직접 상담 · 판매</label>
+              <label><input type="radio" name="way" value="고객 연결 중심"> 고객 연결 중심</label>
+            </div>
+          </div>
+
+          <div class="field">
             <label for="fCareer">현재 직업 / 주요 경력<span class="opt">선택</span></label>
             <input id="fCareer" name="career" type="text" placeholder="예) 보험 팀장, 영업 5년, 자영업" enterkeyhint="next">
           </div>
@@ -648,7 +851,7 @@
               <span>개인정보 수집·이용에 동의합니다.<span class="req">필수</span></span>
             </label>
             <p class="consent-detail">
-              <b>수집 항목</b> — 성명·휴대폰 번호·거주/희망 활동 지역·지원 분야(필수), 현재 직업/경력·궁금한 점(선택)<br>
+              <b>수집 항목</b> — 성명·휴대폰 번호·거주/희망 활동 지역·지원 분야(필수), 활동 방식·현재 직업/경력·궁금한 점(선택)<br>
               <b>이용 목적</b> — 지원서 접수, 본인 확인, 미팅 일정 안내<br>
               <b>보유 기간</b> — 접수일로부터 90일 보관 후 파기<br>
               동의를 거부할 수 있으며, 거부 시 지원 접수가 어렵습니다.
@@ -777,11 +980,102 @@
     });
   });
   Array.prototype.forEach.call(form.querySelectorAll('input[name="type"]'), function (r) {
-    r.addEventListener('change', function () { setErr('fTypeWrap', 'eType', ''); });
+    r.addEventListener('change', function () {
+      setErr('fTypeWrap', 'eType', '');
+      diagPick.type = this.value;
+      paintDiag();
+      reflectDiag();
+    });
   });
   $('fConsent').addEventListener('change', function () {
     var ce = $('eConsent');
     if (this.checked) { ce.textContent = ''; ce.classList.remove('on'); $('consentWrap').classList.remove('bad'); }
+  });
+
+  /* ---------- 30초 맞춤 진단 → 지원서 자동 반영 ---------- */
+  var diagPick = { type: '', way: '' };
+  var diagResult = document.getElementById('diagResult');
+  var diagCta = document.getElementById('diagCta');
+
+  var DIAG = {
+    '전업': {
+      '직접 상담·판매': {
+        t: '전업 · 직접 상담형',
+        d: '상품을 직접 상담하고 판매하는 방식이 맞습니다. 첫 주에는 상품 한 장 읽기 → 아는 사람 명단 만들기 → 첫 상담 3분 스크립트 순서로 시작합니다.',
+        c: ['전업', '직접 상담 · 판매', '상품 교육부터']
+      },
+      '고객 연결 중심': {
+        t: '전업 · 연결 중심형',
+        d: '아는 고객을 연결하고 상담·계약 진행은 담당자와 함께하는 방식입니다. 상담이 부담스러울 때 폭을 넓히는 쪽에 맞습니다.',
+        c: ['전업', '고객 연결 중심', '진행은 담당자와 함께']
+      }
+    },
+    '투잡': {
+      '직접 상담·판매': {
+        t: '투잡 · 직접 상담형',
+        d: '본업 시간에 맞춰 상담 시간을 정합니다. 매일 출근을 강제하지 않고, 저녁·주말 상담으로도 시작할 수 있습니다.',
+        c: ['투잡', '직접 상담 · 판매', '하루 몇 시간부터']
+      },
+      '고객 연결 중심': {
+        t: '투잡 · 연결 중심형',
+        d: '본업을 유지하면서 아는 고객만 연결하는 방식입니다. 상담과 계약은 담당자가 함께 진행하고, 수익은 실적에 따른 수수료로 매주 금요일 주급 정산됩니다.',
+        c: ['투잡', '고객 연결 중심', '매주 금요일 주급']
+      }
+    }
+  };
+
+  function diagButtons(name) {
+    return Array.prototype.slice.call(document.querySelectorAll('.dopt[data-name="' + name + '"]'));
+  }
+  function paintDiag() {
+    diagButtons('type').forEach(function (b) {
+      b.setAttribute('aria-pressed', diagPick.type === b.getAttribute('data-value') ? 'true' : 'false');
+    });
+    diagButtons('way').forEach(function (b) {
+      b.setAttribute('aria-pressed', diagPick.way === b.getAttribute('data-value') ? 'true' : 'false');
+    });
+  }
+  function reflectDiag() {
+    if (!diagPick.type || !diagPick.way) return;
+    var r = DIAG[diagPick.type][diagPick.way];
+    if (!r) return;
+    diagResult.innerHTML =
+      '<span class="dh">진단 결과 · 추천 시작 방식</span>' +
+      '<span class="dt">' + escapeHtml(r.t) + '</span>' +
+      '<p>' + escapeHtml(r.d) + '</p>' +
+      '<ul class="dc">' + r.c.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' +
+      '<span class="ds">선택한 값이 아래 지원서의 지원 분야와 활동 방식에 그대로 들어가 있습니다. 그대로 두고 이름·연락처만 적으시면 됩니다.</span>';
+    diagResult.hidden = false;
+    diagCta.classList.remove('off');
+  }
+  function resetDiag() {
+    diagPick = { type: '', way: '' };
+    paintDiag();
+    if (diagResult) { diagResult.hidden = true; diagResult.innerHTML = ''; }
+    if (diagCta) diagCta.classList.add('off');
+  }
+  function setFormRadio(name, value) {
+    var r = form.querySelector('input[name="' + name + '"][value="' + value + '"]');
+    if (!r) return;
+    r.checked = true;
+    try { r.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.dopt'), function (b) {
+    b.addEventListener('click', function () {
+      var name = b.getAttribute('data-name');
+      var value = b.getAttribute('data-value');
+      diagPick[name] = value;
+      paintDiag();
+      setFormRadio(name, value);
+      reflectDiag();
+    });
+  });
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="way"]'), function (r) {
+    r.addEventListener('change', function () {
+      diagPick.way = this.value;
+      paintDiag();
+      reflectDiag();
+    });
   });
 
   function fail(msg) {
@@ -802,6 +1096,8 @@
     }
 
     var type = form.querySelector('input[name="type"]:checked').value;
+    var wayEl = form.querySelector('input[name="way"]:checked');
+    var way = wayEl ? wayEl.value : '';
     var name = $('fName').value.trim();
     var phone = prettyPhone($('fPhone').value.trim());
     var region = $('fRegion').value.trim();
@@ -820,6 +1116,7 @@
       '휴대폰': phone,
       '거주/희망지역': region,
       '지원분야': type,
+      '활동 방식': way || '(미기재)',
       '현재 직업·경력': career || '(미기재)',
       '궁금한 점·희망 미팅': ask || '(미기재)',
       '개인정보 동의': '동의함 (90일 보관)',
@@ -837,12 +1134,13 @@
         var ok = r.data && (r.data.success === true || r.data.success === 'true');
         if (r.ok && ok) {
           doneSummary.innerHTML =
-            '<b>' + escapeHtml(name) + '</b> · ' + escapeHtml(type) + ' · ' + escapeHtml(phone) + '<br>' +
+            '<b>' + escapeHtml(name) + '</b> · ' + escapeHtml(type) + (way ? ' · ' + escapeHtml(way) : '') + ' · ' + escapeHtml(phone) + '<br>' +
             '지역 ' + escapeHtml(region) + (ask ? '<br>남기신 내용: ' + escapeHtml(ask) : '');
           card.classList.add('is-done');
           doneBox.classList.add('on');
           doneBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           form.reset();
+          resetDiag();
           submitBtn.disabled = false;
           submitBtn.textContent = '지원서 보내기';
         } else {
@@ -865,6 +1163,7 @@
     card.classList.remove('is-done');
     doneBox.classList.remove('on');
     form.reset();
+    resetDiag();
     formMsg.classList.remove('on');
     scrollToForm();
   });
