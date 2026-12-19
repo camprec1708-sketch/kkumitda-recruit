@@ -12,10 +12,10 @@ User-agent: Bingbot
 Allow: /
 
 # AI 검색·생성형 답변 인용 (AEO·GEO)
-User-agent: GPTBot
+User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: OAI-SearchBot
+User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
