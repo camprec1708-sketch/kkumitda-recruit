@@ -248,9 +248,9 @@
       background:rgba(212,175,105,.1);border-bottom:1px solid var(--line-soft);
     }
     table.cmp td{
-      display:grid;grid-template-columns:88px 1fr;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line-soft);background:transparent;
+      display:block;padding:11px 16px;border-bottom:1px solid var(--line-soft);background:transparent;
     }
-    table.cmp td::before{content:attr(data-label);font-size:12.5px;font-weight:800;color:var(--gold);line-height:1.6;letter-spacing:-.01em}
+    table.cmp td::before{content:attr(data-label);display:block;margin-bottom:3px;font-size:12.5px;font-weight:800;color:var(--gold);line-height:1.5;letter-spacing:-.01em}
     table.cmp td:last-child{border-bottom:0}
     table.cmp td.col-jnd{background:rgba(212,175,105,.08)}
   }
