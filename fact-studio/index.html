@@ -265,6 +265,20 @@ html[data-theme="blue"] .phone{background:linear-gradient(160deg,#1C2A52,#03060F
 .m-bar b{font-size:12px;font-weight:800;display:block;line-height:1.35}
 .m-bar .m-btn{flex:0 0 auto;padding:11px 15px;font-size:11.5px}
 .phone-cap{font-size:12.5px;color:var(--muted);text-align:center;max-width:360px;line-height:1.6}
+/* ================= DEMO TOUCH SAFETY ================= */
+button,.chip,.qt-btn,.theme-opt,.t-dot,.type-card,.opt,.m-btn,.new-btn,.m-nav,.m-pill,.m-more,.m-list-head,.m-item,.m-trust span,.m-stats,.ba-trust,.ba-tag,.ba-handle,.hdr-cta,.btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.phone-screen,.phone-screen *,.ba-stage,.ba-stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:where(button.m-btn,button.new-btn,button.m-nav,button.m-pill,button.m-more,button.m-item){appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;font-family:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-align:inherit}
+button.m-item{width:100%}
+.m-list-head .m-more{font-size:10.5px;color:var(--a);font-weight:700;white-space:nowrap}
+/* 데모 CTA 안내 토스트 */
+.demo-toast{position:fixed;left:50%;top:78px;z-index:200;width:min(100% - 24px,470px);transform:translateX(-50%) translateY(-14px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}
+.demo-toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;pointer-events:auto}
+.demo-toast-box{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--bg-2) 94%,transparent);border:1px solid color-mix(in srgb,var(--a) 55%,var(--line-2));box-shadow:0 24px 60px -18px rgba(0,0,0,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.demo-toast-msg{font-size:13.5px;font-weight:700;line-height:1.5;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.demo-toast-actions{display:flex;align-items:center;gap:8px}
+.demo-toast-go{flex:1;height:42px;padding:0 12px;border-radius:12px;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:13.5px;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--a-ink);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--a1) 70%,transparent);white-space:nowrap;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.demo-toast-close{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .strength-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .strength-grid > .reveal{display:flex}
 .strength{flex:1;display:flex;flex-direction:column;padding:22px 20px 20px;border-radius:22px;background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow-sm);min-height:196px}
@@ -742,8 +756,8 @@ html[data-theme="blue"] .phone{background:linear-gradient(160deg,#1C2A52,#03060F
                 </div>
                 <div class="new-side">
                   <div class="new-cta">
-                    <span class="new-btn gold" id="newCta1">네이버 예약하기</span>
-                    <span class="new-btn ghost" id="newCta2">전화 주문·예약</span>
+                    <button type="button" class="new-btn gold" id="newCta1" data-demo-cta>네이버 예약하기</button>
+                    <button type="button" class="new-btn ghost" id="newCta2" data-demo-cta>전화 주문·예약</button>
                   </div>
                   <div class="new-trust" id="newTrust">
                     <span class="ba-trust">★ 4.9</span><span class="ba-trust">리뷰 1,200+</span><span class="ba-trust">재방문율 68%</span><span class="ba-trust gold">0.5초 로딩</span>
@@ -1036,6 +1050,17 @@ html[data-theme="blue"] .phone{background:linear-gradient(160deg,#1C2A52,#03060F
   </div>
 </footer>
 
+<!-- ============ DEMO CTA TOAST ============ -->
+<div class="demo-toast" id="demoToast" role="status" aria-live="polite" aria-hidden="true">
+  <div class="demo-toast-box">
+    <p class="demo-toast-msg" id="demoToastMsg">✨ 미리보기 데모 버튼이에요. 실제 오픈 시 사장님 네이버 예약·전화 링크로 바로 연결됩니다!</p>
+    <div class="demo-toast-actions">
+      <button type="button" class="demo-toast-go" id="demoToastGo">이대로 내 사이트 만들기</button>
+      <button type="button" class="demo-toast-close" id="demoToastClose" aria-label="안내 닫기">✕</button>
+    </div>
+  </div>
+</div>
+
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
@@ -1199,14 +1224,14 @@ html[data-theme="blue"] .phone{background:linear-gradient(160deg,#1C2A52,#03060F
     const html =
       '<div class="m-top">' +
         '<span class="m-logo">' + name + '<i>.</i></span>' +
-        '<span class="m-nav">' + d.nav.map((n) => esc(n)).join(' · ') + '</span>' +
-        '<span class="m-pill">' + esc(d.nav[d.nav.length - 1]) + '</span>' +
+        '<button type="button" class="m-nav" data-demo-cta aria-label="미리보기 메뉴">' + d.nav.map((n) => esc(n)).join(' · ') + '</button>' +
+        '<button type="button" class="m-pill" data-demo-cta>' + esc(d.nav[d.nav.length - 1]) + '</button>' +
       '</div>' +
       '<div class="m-hero">' +
         '<span class="m-kicker">' + esc(d.kicker) + '</span>' +
         '<h4 class="m-h">' + headA + '<br><em>' + esc(d.headB) + '</em></h4>' +
         '<p class="m-sub">' + esc(d.sub) + '</p>' +
-        '<div class="m-cta"><span class="m-btn">' + esc(d.cta1) + '</span><span class="m-btn ghost">' + esc(d.cta2) + '</span></div>' +
+        '<div class="m-cta"><button type="button" class="m-btn" data-demo-cta>' + esc(d.cta1) + '</button><button type="button" class="m-btn ghost" data-demo-cta>' + esc(d.cta2) + '</button></div>' +
         '<div class="m-trust">' + d.trust.map((t) => '<span>' + esc(t) + '</span>').join('') + '</div>' +
         '<div class="m-visual" aria-hidden="true">' +
           '<span class="art-ring r1"></span><span class="art-ring r2"></span><span class="art-ring r3"></span>' +
@@ -1216,13 +1241,13 @@ html[data-theme="blue"] .phone{background:linear-gradient(160deg,#1C2A52,#03060F
       '</div>' +
       '<div class="m-stats">' + d.metrics.map((m) => '<div class="m-stat"><b>' + esc(m.v) + '</b><span>' + esc(m.l) + '</span></div>').join('') + '</div>' +
       '<div class="m-list">' +
-        '<div class="m-list-head"><b>' + esc(d.listTitle) + '</b><span>' + esc(d.listMore) + ' →</span></div>' +
-        d.items.map((it, i) => '<div class="m-item"><span class="m-thumb t' + i + '"></span><div class="m-item-info"><b>' + esc(it.n) + '</b><span>' + esc(it.d) + '</span></div><span class="m-price">' + esc(it.p) + '</span></div>').join('') +
+        '<div class="m-list-head"><b>' + esc(d.listTitle) + '</b><button type="button" class="m-more" data-demo-cta>' + esc(d.listMore) + ' →</button></div>' +
+        d.items.map((it, i) => '<button type="button" class="m-item" data-demo-cta><span class="m-thumb t' + i + '" aria-hidden="true"></span><span class="m-item-info"><b>' + esc(it.n) + '</b><span>' + esc(it.d) + '</span></span><span class="m-price">' + esc(it.p) + '</span></button>').join('') +
       '</div>' +
       '<div class="m-review"><div class="stars" aria-hidden="true">★★★★★</div><p>“' + esc(d.review) + '”</p><span>' + esc(d.reviewer) + '</span></div>' +
       '<div class="m-foot">© 2026 ' + name + ' · made with FACT STUDIO</div>';
     $('#miniSite').innerHTML = html;
-    $('#miniBar').innerHTML = '<div><small>' + esc(d.barLabel) + '</small><b>' + esc(d.barValue) + '</b></div><span class="m-btn">' + esc(d.cta1) + '</span>';
+    $('#miniBar').innerHTML = '<div><small>' + esc(d.barLabel) + '</small><b>' + esc(d.barValue) + '</b></div><button type="button" class="m-btn" data-demo-cta>' + esc(d.cta1) + '</button>';
     $('#miniScroll').scrollTop = 0;
   }
 
@@ -1384,6 +1409,40 @@ html[data-theme="blue"] .phone{background:linear-gradient(160deg,#1C2A52,#03060F
     $('#apply').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
     const sum = $('.summary');
     if (sum) { sum.classList.remove('flash'); void sum.offsetWidth; sum.classList.add('flash'); }
+  });
+
+  /* ---------------- DEMO CTA TOAST ---------------- */
+  const demoToast = $('#demoToast');
+  let demoToastTimer = null;
+  function hideDemoToast() {
+    if (!demoToast) return;
+    demoToast.classList.remove('show');
+    demoToast.setAttribute('aria-hidden', 'true');
+    if (demoToastTimer) { clearTimeout(demoToastTimer); demoToastTimer = null; }
+  }
+  function showDemoToast() {
+    if (!demoToast) return;
+    demoToast.classList.add('show');
+    demoToast.setAttribute('aria-hidden', 'false');
+    if (demoToastTimer) clearTimeout(demoToastTimer);
+    demoToastTimer = setTimeout(hideDemoToast, 4200);
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target || !e.target.closest) return;
+    const demo = e.target.closest('[data-demo-cta]');
+    if (demo) {
+      e.preventDefault();
+      showDemoToast();
+      return;
+    }
+    if (e.target.closest('#demoToastGo')) {
+      hideDemoToast();
+      $('#apply').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+      const sum = $('.summary');
+      if (sum) { sum.classList.remove('flash'); void sum.offsetWidth; sum.classList.add('flash'); }
+      return;
+    }
+    if (e.target.closest('#demoToastClose')) hideDemoToast();
   });
 
   /* ---------------- BEFORE / AFTER SLIDER ---------------- */
