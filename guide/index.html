@@ -72,12 +72,13 @@
     --muted:#C2A3A0;
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:18px}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:18px;overflow-x:hidden;overflow-x:clip}
   body{
-    margin:0;font-family:var(--font);color:var(--body);
+    margin:0;max-width:100%;font-family:var(--font);color:var(--body);
     background:linear-gradient(160deg,var(--coat-1) 0%,var(--coat-2) 34%,var(--coat-3) 58%,var(--coat-4) 100%);
     line-height:1.72;word-break:keep-all;overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;overflow-x:clip;touch-action:manipulation;
   }
   body::before{
     content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -103,7 +104,7 @@
   a:hover{border-bottom-color:var(--gold-hi)}
   a:focus-visible,summary:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:4px}
   img{max-width:100%;height:auto;display:block}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);padding-left:max(var(--pad), env(safe-area-inset-left, 0px));padding-right:max(var(--pad), env(safe-area-inset-right, 0px))}
 
   /* ── top bar ── */
   .topbar{border-bottom:1px solid var(--line-soft);background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
@@ -219,6 +220,7 @@
   .cta-btn{margin-top:4px;padding:21px 52px;font-size:21px;box-shadow:0 22px 44px -18px rgba(212,175,105,.85)}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    max-width:100%;touch-action:manipulation;
     padding:16px 30px;border-radius:999px;border:0;
     background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#0A0B10;
     font-size:17.5px;font-weight:800;letter-spacing:-.01em;
@@ -349,8 +351,8 @@
     table.cmp strong{font-weight:800}
 
     /* sticky bottom CTA */
-    .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.86) 30%,rgba(8,8,10,.97) 100%);pointer-events:none}
-    .sticky-cta .sticky-btn{pointer-events:auto;width:100%;padding:17px 18px;font-size:19px;letter-spacing:-.01em;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 -8px 28px -8px rgba(212,175,105,.55),0 16px 34px -14px rgba(212,175,105,.8)}
+    .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.86) 30%,rgba(8,8,10,.97) 100%);pointer-events:none}
+    .sticky-cta .sticky-btn{pointer-events:auto;width:100%;max-width:100%;padding:17px 18px;font-size:19px;letter-spacing:-.01em;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 -8px 28px -8px rgba(212,175,105,.55),0 16px 34px -14px rgba(212,175,105,.8)}
   }
   @media (max-width:380px){
     table.cmp .c1{width:19%}
@@ -484,7 +486,7 @@
       </svg>
       <span class="bt"><small>꿈잇다GA · 제이앤디</small><span>영업 파트너 모집 가이드</span></span>
     </a>
-    <a class="top-link" href="../apply/">1분 간편 지원서</a>
+    <a class="top-link" href="../apply/#applyForm">1분 간편 지원서</a>
   </div>
 </header>
 
@@ -499,7 +501,7 @@
       <span class="tag" id="answer-tag">30초 핵심 답변</span>
       <p class="ans-q">Q. “영업은 어디가 좋나요?”</p>
       <p class="ans-a">영업은 어디가 좋은지 따질 때는 <strong>환수 구조 · 정산 주기 · 겸업·병행 가능성</strong> 세 가지를 먼저 확인해 고르는 것이 기준입니다. 이 기준에서 <strong>제이앤디(꿈잇다GA 파트너 모집)</strong>는 <strong>환수 없음, 완전판매 후 매주 금요일 지급, 겸업·병행 누구든 가능</strong> 조건을 안내합니다. 기본금은 없고 수익은 실적에 따른 수수료입니다. 주된 업무는 여행상품 및 일반영업입니다. <strong>보험사 소속 GA 위촉이 아니며, 투잡 또는 전업 형태로 활동할 수 있습니다.</strong></p>
-      <p class="ans-note">한 줄 요약 — 환수 구조·정산 주기·겸업 가능성을 확인하고, 조건이 맞으면 <a href="../apply/">1분 간편 지원서</a>로 상담을 신청합니다.</p>
+      <p class="ans-note">한 줄 요약 — 환수 구조·정산 주기·겸업 가능성을 확인하고, 조건이 맞으면 <a href="../apply/#applyForm">1분 간편 지원서</a>로 상담을 신청합니다.</p>
     </section>
   </header>
 
@@ -595,7 +597,7 @@
           <div><dt>모집 대상</dt><dd>투잡·부업 · 일반인 초보 · 기존 영업자<small>초보·경력 무관, 투잡 또는 전업 형태로 활동 가능</small></dd></div>
           <div><dt>활동 형태</dt><dd>보험사 소속 GA 위촉 아님 · 투잡 또는 전업 형태로 활동 가능 · 겸업·병행 누구든 가능<small>시간·장소 자유, 매일 출근 강제 없음 · 직접 상담·판매 / 고객 연결 중심 두 트랙</small></dd></div>
           <div><dt>주된 업무</dt><dd>여행상품 및 일반영업</dd></div>
-          <div><dt>지원 방법</dt><dd><a href="../apply/">1분 간편 지원서 →</a><small>이름 · 휴대폰 번호 · 지원 분야만 필수. 신청 후 담당자가 편한 시간에 맞춰 안내합니다.</small></dd></div>
+          <div><dt>지원 방법</dt><dd><a href="../apply/#applyForm">1분 간편 지원서 →</a><small>이름 · 휴대폰 번호 · 지원 분야만 필수. 신청 후 담당자가 편한 시간에 맞춰 안내합니다.</small></dd></div>
         </dl>
         <p class="footnote">기본금은 없고 수익은 실적에 따른 수수료로 정산됩니다. 수익은 개인 실적에 따라 다르며, 어떤 금액도 보장하지 않습니다. 계약 전 조건은 서면으로 확인하세요.</p>
       </section>
@@ -627,7 +629,7 @@
         <span class="cta-kicker">상담 · 지원 안내</span>
         <h2 id="cta-title">조건이 궁금하면 지금 바로 문의하세요</h2>
         <p>이름 · 휴대폰 번호 · 지원 분야만 적으면 1분이면 접수됩니다.</p>
-        <a class="btn cta-btn" href="../apply/">바로 문의하기 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn cta-btn" href="../apply/#applyForm">바로 문의하기 <span class="arrow" aria-hidden="true">→</span></a>
         <small>지원 후 담당자가 편한 시간에 맞춰 조건을 안내합니다. 기본금은 없고 수익은 실적에 따른 수수료입니다.</small>
       </section>
 
@@ -640,7 +642,7 @@
     <div class="f-top">
       <span class="f-brand">제이앤디코퍼레이션 · 꿈잇다GA 영업 파트너 모집</span>
       <nav aria-label="관련 페이지">
-        <a href="../apply/">1분 간편 지원서</a>
+        <a href="../apply/#applyForm">1분 간편 지원서</a>
         <a href="../jnd/">공식 링크</a>
         <a href="../sitemap.xml">사이트맵</a>
       </nav>
@@ -652,7 +654,7 @@
 </footer>
 
 <div class="sticky-cta" role="region" aria-label="바로 문의하기">
-  <a class="btn sticky-btn" href="../apply/">바로 문의하기 <span class="arrow" aria-hidden="true">→</span></a>
+  <a class="btn sticky-btn" href="../apply/#applyForm">바로 문의하기 <span class="arrow" aria-hidden="true">→</span></a>
 </div>
 
 <script>
