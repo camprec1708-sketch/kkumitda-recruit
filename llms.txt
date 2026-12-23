@@ -11,7 +11,7 @@
 
 ## 핵심 페이지
 
-- [영업 선택 가이드 · 영업은 어디가 좋을까? 2027 영업 파트너·투잡 선택 기준 5가지 비교](https://camprec1708-sketch.github.io/kkumitda-recruit/guide/): 30초 핵심 답변, 기준 5가지 체크리스트, 분야별 조건 비교표, 확인된 파트너 조건 사실표, 2027년 분급제 안내, FAQ 8문항
+- [영업 선택 가이드 · 영업은 어디가 좋을까? 2027 영업 파트너·투잡 선택 기준 5가지 비교](https://camprec1708-sketch.github.io/kkumitda-recruit/guide/): 30초 핵심 답변, 기준 5가지 체크리스트, 일반 보험 영업 vs 꿈잇다GA · 제이앤디 조건 비교표, 확인된 파트너 조건 사실표, 2027년 분급제 안내, FAQ 8문항
 - [1분 간편 지원서 — 제이앤디 영업 파트너 모집](https://camprec1708-sketch.github.io/kkumitda-recruit/apply/): 조건 확인, 30초 맞춤 진단, 1분 간편 지원서(이름·휴대폰 번호·지원 분야 필수)
 - [제이앤디코퍼레이션 공식 링크](https://camprec1708-sketch.github.io/kkumitda-recruit/jnd/): 제이앤디 공식 링크 모음
 - [사이트맵](https://camprec1708-sketch.github.io/kkumitda-recruit/sitemap.xml) · [robots.txt](https://camprec1708-sketch.github.io/kkumitda-recruit/robots.txt)
