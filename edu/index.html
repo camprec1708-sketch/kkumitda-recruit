@@ -1206,13 +1206,30 @@ body.modal-open{overflow:hidden}
 .rd-li2 i{flex:0 0 auto; font-style:normal; font-weight:800; color:var(--gold-ink)}
 
 .rd-ck{
-  display:flex; align-items:flex-start; gap:8px;
-  margin:8px 0 0; font-size:14.5px; line-height:1.68; color:var(--ink);
+  display:flex; align-items:center; gap:10px; width:100%; min-height:44px;
+  margin:8px 0 0; padding:9px 11px; box-sizing:border-box;
+  border:1px solid var(--line); border-radius:12px; background:var(--card);
+  text-align:left; font-family:inherit; font-size:14.5px; line-height:1.55; font-weight:700; color:var(--ink);
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:background .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
-.rd-ck::before{
-  content:""; flex:0 0 16px; width:16px; height:16px; margin-top:4px;
-  border-radius:4px; border:2px solid var(--faint); background:var(--card);
+.rd-ck .rd-ck-box{
+  flex:0 0 24px; width:24px; height:24px; border-radius:7px;
+  border:2px solid var(--faint); background:var(--card);
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:15px; font-weight:900; line-height:1; color:transparent;
+  transition:background .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
 }
+.rd-ck .rd-ck-t{flex:1 1 auto; min-width:0}
+.rd-ck:active{transform:scale(.99)}
+.rd-ck[aria-pressed="true"]{
+  background:var(--ok-soft);
+  border-color:color-mix(in srgb, #0E8A5F 45%, var(--line));
+}
+.rd-ck[aria-pressed="true"] .rd-ck-box{background:#0E8A5F; border-color:#0E8A5F; color:#fff}
+.rd-ck[aria-pressed="true"] .rd-ck-t{color:var(--ok)}
+.rd-ck[aria-pressed="true"] .rd-ck-box{animation:ckpop .22s ease}
+@keyframes ckpop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 .rd-tags{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0}
 .rd-tags span{
   padding:5px 10px; border-radius:999px;
@@ -1362,11 +1379,86 @@ body.modal-open{overflow:hidden}
 .rd-chat-legend{display:flex; flex-direction:column; gap:3px; padding:2px 4px; font-size:13px; line-height:1.58; color:var(--quiet)}
 
 .rd-fig{
-  margin:11px 0 0; padding:10px 12px;
-  border-radius:14px; background:var(--fill);
-  font-size:13.5px; line-height:1.68; color:var(--quiet);
+  margin:12px 0 0; padding:0; overflow:hidden;
+  border-radius:16px; background:var(--fill); border:1px solid var(--line);
+  box-shadow:var(--shadow);
 }
-.rd-fig::before{content:"🖼️ "; font-size:14px}
+.rd-fig img{display:block; width:100%; max-width:100%; height:auto; background:var(--fill)}
+.rd-fig-cap{padding:10px 12px 12px; font-size:13.5px; line-height:1.68; color:var(--quiet)}
+.rd-fig-cap b{color:var(--ink)}
+.rd-fig-cap .rd-fig-no{display:inline-block; margin-right:6px; padding:1px 7px; border-radius:999px; background:var(--key); color:var(--on-key); font-size:11.5px; font-weight:800; vertical-align:1px}
+
+/* ── 📱 넣는 법 3초 (질문 박스마다 자동) ── */
+.rd-howto{
+  margin:0; padding:8px 13px; background:var(--fill); border-bottom:1px solid var(--line);
+  font-size:12.5px; line-height:1.6; font-weight:700; color:var(--quiet);
+}
+.rd-howto b{color:var(--ink)}
+.rd-howto em{font-style:normal; color:var(--gold-ink); font-weight:800}
+.rd-howto .hw-sub{display:block; margin-top:1px}
+
+/* ── 완성된 예시 한 줄 (글 쓰는 칸 대신) ── */
+.rd-exrow{
+  margin:9px 0 0; padding:9px 11px; border-radius:12px;
+  background:var(--card); border:1px solid var(--line);
+  border-left:4px solid color-mix(in srgb, var(--key) 55%, var(--line));
+  font-size:14px; line-height:1.62; color:var(--ink);
+}
+.rd-exrow-l{display:block; font-size:12.5px; font-weight:800; color:var(--quiet); overflow-wrap:anywhere}
+.rd-exrow-v{display:block; margin-top:2px; font-weight:700; overflow-wrap:anywhere}
+.rd-card .rd-exrow{background:color-mix(in srgb, var(--card) 80%, #fff)}
+
+/* ── 📖 현장 한 장면 (스토리텔링) ── */
+.rd-story{
+  margin:14px 0 0; border-radius:18px; overflow:hidden;
+  background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
+}
+.rd-story-h{
+  padding:10px 13px; background:color-mix(in srgb, var(--bc) 12%, var(--card));
+  border-bottom:1px solid var(--line);
+  font-size:14px; font-weight:800; line-height:1.5; color:var(--ink);
+}
+.rd-story-img{display:block; width:100%; max-width:100%; height:auto}
+.rd-story-x{padding:11px 13px 0; font-size:14.5px; line-height:1.72; color:var(--ink)}
+.rd-story-q{
+  margin:10px 13px 0; padding:9px 11px; border-radius:12px 12px 4px 12px; margin-left:13%;
+  background:var(--key); color:var(--on-key); font-size:14.5px; line-height:1.66; font-weight:700;
+}
+.rd-story-q b{display:block; font-size:11.5px; font-weight:800; opacity:.8; margin-bottom:2px}
+.rd-story-a{display:flex; align-items:flex-start; gap:8px; padding:9px 13px 13px}
+.rd-story-ab{
+  flex:1 1 auto; min-width:0; padding:9px 12px; border-radius:4px 14px 14px 14px;
+  background:var(--fill); border:1px solid var(--line);
+  font-size:14.5px; line-height:1.72; color:var(--ink); white-space:pre-line;
+}
+.rd-story-ab .rd-ex-lab{display:block}
+
+/* ── 💬 실제 AI 답 예시 보기 ── */
+.rd-ex{margin:0; border-top:1px dashed var(--line); background:var(--card)}
+.rd-ex summary{
+  list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px;
+  min-height:44px; box-sizing:border-box; padding:8px 13px;
+  font-size:13px; font-weight:800; color:var(--key); -webkit-tap-highlight-color:transparent;
+}
+.rd-ex summary::-webkit-details-marker{display:none}
+.rd-ex summary::after{content:"▾"; margin-left:auto; font-size:12px; transition:transform .15s ease}
+.rd-ex[open] summary::after{transform:rotate(180deg)}
+.rd-ex-b{padding:0 13px 12px}
+.rd-ex-lab{font-size:11.5px; font-weight:800; color:var(--quiet); margin-bottom:4px}
+.rd-ex-bubble{
+  padding:10px 12px; border-radius:4px 14px 14px 14px;
+  background:var(--fill); border:1px solid var(--line);
+  font-size:14.5px; line-height:1.72; color:var(--ink);
+}
+.rd-ex-bubble b{color:var(--ink)}
+
+/* ── 인증서 입력형 ── */
+.rd-cert2{
+  margin:12px 0 0; padding:13px 14px;
+  border-radius:16px; border:2px solid var(--gold); background:var(--gold-soft);
+}
+.rd-cert2-h{font-size:15.5px; font-weight:800; color:var(--ink); text-align:center; line-height:1.5}
+.rd-cert2-s{margin-top:4px; margin-bottom:4px; font-size:12.5px; font-weight:700; color:var(--quiet); text-align:center}
 
 .rd-cert{
   margin:12px 0 0; padding:13px 14px;
@@ -1475,17 +1567,6 @@ body.modal-open{overflow:hidden}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
-<symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5c2.7-.4 5.3 0 8 1.6 2.7-1.6 5.3-2 8-1.6V18c-2.7-.4-5.3 0-8 1.5-2.7-1.5-5.3-1.9-8-1.5z"/><path d="M12 7.1V19.5"/></symbol>
-<symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.3"/><path d="M15.7 15.7L20 20"/></symbol>
-<symbol id="glyph-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7h11M8.5 12h11M8.5 17h11"/><circle cx="4.7" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.7" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.7" cy="17" r="1.1" fill="currentColor" stroke="none"/></symbol>
-<symbol id="glyph-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.2 10.5V8a3.8 3.8 0 017.6 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></symbol>
-<symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-<symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
-<symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
-<symbol id="glyph-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></symbol>
-<symbol id="glyph-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/></symbol>
-</svg>
 <div class="wrap">
   <nav class="tabbar" aria-label="서재 메뉴">
     <button type="button" class="tab active" data-tab="shelf" aria-current="page">
@@ -1707,12 +1788,6 @@ body.modal-open{overflow:hidden}
   }
 
   var BOOK_PICS = { 1: 'open-book', 2: 'laptop-coffee', 3: 'pencil', 4: 'megaphone' };
-  var BOOK_ICONS = {
-    'open-book': '<path d="M4 5.5c2.7-.4 5.3 0 8 1.6 2.7-1.6 5.3-2 8-1.6V18c-2.7-.4-5.3 0-8 1.5-2.7-1.5-5.3-1.9-8-1.5z"/><path d="M12 7.1V19.5"/>',
-    'laptop-coffee': '<rect x="4.2" y="5.2" width="15.6" height="9.6" rx="1.6"/><path d="M2.5 18.6h19"/><path d="M9.5 18.6h5"/>',
-    'pencil': '<path d="M4 20l1-4.5L16.3 4.2a1.9 1.9 0 012.7 0l.8.8a1.9 1.9 0 010 2.7L8.5 19z"/><path d="M14.3 6.2l3.5 3.5"/><path d="M5 15.5l3.5 3.5"/>',
-    'megaphone': '<path d="M4 10v4h3l7 4.2V5.8L7 10H4z"/><path d="M17.4 9a4.2 4.2 0 010 6"/><path d="M7 14v3.2a1.3 1.3 0 002.6 0V15.6"/>',
-  };
 
   /* ── 진행률 ── */
   function renderProgress() {
@@ -1728,6 +1803,12 @@ body.modal-open{overflow:hidden}
   }
 
   /* ── 책장 ── */
+  var BOOK_ICONS = {
+    'open-book': '<path d="M4 5.5c2.7-.4 5.3 0 8 1.6 2.7-1.6 5.3-2 8-1.6V18c-2.7-.4-5.3 0-8 1.5-2.7-1.5-5.3-1.9-8-1.5z"/><path d="M12 7.1V19.5"/>',
+    'laptop-coffee': '<rect x="4.2" y="5.2" width="15.6" height="9.6" rx="1.6"/><path d="M2.5 18.6h19"/><path d="M9.5 18.6h5"/>',
+    'pencil': '<path d="M4 20l1-4.5L16.3 4.2a1.9 1.9 0 012.7 0l.8.8a1.9 1.9 0 010 2.7L8.5 19z"/><path d="M14.3 6.2l3.5 3.5"/><path d="M5 15.5l3.5 3.5"/>',
+    'megaphone': '<path d="M4 10v4h3l7 4.2V5.8L7 10H4z"/><path d="M17.4 9a4.2 4.2 0 010 6"/><path d="M7 14v3.2a1.3 1.3 0 002.6 0V15.6"/>',
+  };
   function renderBooks() {
     var grid = $('#bookGrid');
     grid.innerHTML = BOOKS.map(function(b){
@@ -1865,7 +1946,37 @@ body.modal-open{overflow:hidden}
   /* ── 강 본문 리더 (실제 워크북 본문 전체) ── */
   var READ = (window.DYL_READ || {});
   var RD_COPY = [];
-  var rdState = { id: null, i: 0, n: 0, tick: false };
+  var rdState = { id: null, i: 0, n: 0, tick: false, ci: 0, fi: 0 };
+  var CK_PREFIX = 'dyl.ck.';   /* 문제 체크(.ck) 개별 저장 — dyl.done.* 는 건드리지 않음 */
+  var FLD_PREFIX = 'dyl.fld.'; /* 실습 입력칸 개별 저장 */
+
+  function storeGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v){ try { if (v == null || v === '') localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+
+  function promptHowto(txt) {
+    var id = rdState.id || '';
+    var out = '📱 <b>넣는 법 3초</b>: ① 챗지피티 앱 열기 → ② 맨 아래 입력칸 1초 꾹 ‘<b>붙여넣기</b>’ → ③ 오른쪽 위 <b>↑</b> 전송';
+    var sub = '';
+    if (id === 'b1-01' || id === 'b1-02' || id === 'b1-03' || id === 'b1-04') sub += '<em>(앱 설치·로그인은 05·06강에서!)</em> ';
+    if (/(사진|스크린샷|캡처|이미지)/.test(txt)) sub += '<em>(사진은 ＋ → 사진 고르기)</em> ';
+    if (/^(위 |방금|이 표|이 답|이 보고서|이 카드뉴스|이 설명서|이 틀)/.test(txt.trim()) || /위 내용|같은 대화방|이어서/.test(txt)) sub += '<em>(새 대화 말고 같은 대화방에서 이어서)</em>';
+    return out + (sub ? '<span class="hw-sub">' + sub + '</span>' : '');
+  }
+
+  function rdExRow(l, x) {
+    return '<div class="rd-exrow"><span class="rd-exrow-l">' + rich(l) + '</span><span class="rd-exrow-v">예: ' + rich(x) + '</span></div>';
+  }
+  function initFields() {
+    $$('#rdBody .rd-ck[data-ckk]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', storeGet(btn.getAttribute('data-ckk')) === '1' ? 'true' : 'false');
+    });
+  }
+  function toggleCk(btn) {
+    var k = btn.getAttribute('data-ckk');
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    storeSet(k, on ? '1' : null);
+  }
 
   function rich(s) {
     var t = esc(s == null ? '' : s);
@@ -1907,9 +2018,16 @@ body.modal-open{overflow:hidden}
       var arr = b.a || [];
       RD_COPY.push(arr.join('\n\n'));
       var ci = RD_COPY.length - 1;
+      var exH = '';
+      if (b.ex) {
+        exH = '<details class="rd-ex"><summary>💬 실제 AI 답 예시 보기</summary><div class="rd-ex-b">' +
+          '<div class="rd-ex-lab">예시 답변 · 실제 AI 답은 이렇게 비슷하게 와요 (조금씩 달라요)</div>' +
+          '<div class="rd-ex-bubble">' + rich(b.ex) + '</div></div></details>';
+      }
       return '<div class="rd-prompt"><div class="rd-prompt-h"><span>' + rich(b.l || '💬 그대로 따라 말해 보세요') + '</span>' +
         '<button type="button" class="rd-copy" data-copy="' + ci + '" aria-label="질문 복사">📋 복사</button></div>' +
-        arr.map(function (x) { return '<div class="rd-pt">' + rich(x) + '</div>'; }).join('') + '</div>';
+        '<div class="rd-howto">' + promptHowto(arr.join(' ')) + '</div>' +
+        arr.map(function (x) { return '<div class="rd-pt">' + rich(x) + '</div>'; }).join('') + exH + '</div>';
     }
     if (t === 'card') {
       var head = b.h ? '<div class="rd-card-h">' + (b.n ? '<span class="rd-card-n">' + esc(b.n) + '</span>' : '') + '<span>' + rich(b.h) + '</span></div>' : '';
@@ -1923,7 +2041,28 @@ body.modal-open{overflow:hidden}
         (b.e ? '<div class="rd-li-e">' + rich(b.e) + '</div>' : '') + '</div></div>';
     }
     if (t === 'li2') return '<div class="rd-li2">' + (b.n ? '<i>' + esc(b.n) + '</i>' : '') + '<span>' + rich(b.x) + '</span></div>';
-    if (t === 'ck') return '<div class="rd-ck"><span>' + rich(b.x) + '</span></div>';
+    if (t === 'ck') {
+      rdState.ci += 1;
+      var ckKey = CK_PREFIX + (rdState.id || '') + '.' + rdState.ci;
+      var ckOn = storeGet(ckKey) === '1';
+      return '<button type="button" class="rd-ck" data-ckk="' + esc(ckKey) + '" aria-pressed="' + (ckOn ? 'true' : 'false') + '">' +
+        '<span class="rd-ck-box" aria-hidden="true">✓</span><span class="rd-ck-t">' + rich(b.x) + '</span></button>';
+    }
+    if (t === 'exrow') return rdExRow(b.l || '', b.x || '');
+    if (t === 'field') return '';
+    if (t === 'cert2') {
+      return '<div class="rd-cert2"><div class="rd-cert2-h">' + rich(b.h) + '</div><div class="rd-cert2-s">' + rich(b.s) + '</div>' +
+        (b.f || []).map(function (f) { return rdExRow(f.l, f.x || ''); }).join('') + '</div>';
+    }
+    if (t === 'story') {
+      return '<div class="rd-story">' +
+        '<div class="rd-story-h">📖 현장 한 장면 — ' + rich(b.h) + '</div>' +
+        (b.i ? '<img class="rd-story-img" src="' + esc(b.i) + '" alt="' + esc(b.h) + '" loading="lazy" decoding="async">' : '') +
+        '<div class="rd-story-x">' + rich(b.x) + '</div>' +
+        '<div class="rd-story-q"><b>💬 질문</b>' + rich(b.q) + '</div>' +
+        '<div class="rd-story-a"><span class="rd-chat-ava">AI</span><div class="rd-story-ab"><span class="rd-ex-lab">예시 답변</span>' + rich(b.a) + '</div></div>' +
+        '</div>';
+    }
     if (t === 'tags') return '<div class="rd-tags">' + (b.a || []).map(function (x) { return '<span>' + rich(x) + '</span>'; }).join('') + '</div>';
     if (t === 'ba') {
       return '<div class="rd-ba">' + (b.a || []).map(function (x) {
@@ -1965,7 +2104,15 @@ body.modal-open{overflow:hidden}
         return '<div class="rd-feat-i"><span class="fi">' + esc(f.i) + '</span><div><b>' + rich(f.h) + '</b><span class="d">' + rich(f.d) + '</span></div></div>';
       }).join('') + '</div>';
     }
-    if (t === 'fig') return '<div class="rd-fig">' + rich(b.x) + '</div>';
+    if (t === 'fig') {
+      var cap = String(b.x || '');
+      var mNo = cap.match(/^(그림\s*\d+)/);
+      var noTag = mNo ? '<span class="rd-fig-no">' + esc(mNo[1]) + '</span>' : '';
+      var capBody = mNo ? cap.slice(mNo[1].length) : cap;
+      return '<figure class="rd-fig">' +
+        (b.i ? '<img src="' + esc(b.i) + '" alt="' + esc(b.alt || '워크북 삽화') + '" loading="lazy" decoding="async">' : '') +
+        '<figcaption class="rd-fig-cap">' + noTag + rich(capBody) + '</figcaption></figure>';
+    }
     if (t === 'cert') {
       var cr = (b.r || []).map(function (cells) {
         var s = '<div class="rd-cert-r">';
@@ -2021,7 +2168,7 @@ body.modal-open{overflow:hidden}
     var pages = (rd && rd.pg) ? rd.pg : [];
     RD_COPY = [];
     state.reader = id;
-    rdState.id = id; rdState.i = 0; rdState.n = pages.length;
+    rdState.id = id; rdState.i = 0; rdState.n = pages.length; rdState.ci = 0; rdState.fi = 0;
     var bno = c.book;
     var idx = LESSONS.indexOf(c);
     var prev = idx > 0 ? LESSONS[idx - 1] : null;
@@ -2083,6 +2230,7 @@ body.modal-open{overflow:hidden}
             : '<p class="rd-next-hint">이 서재의 마지막 강이에요.</p>') +
       '</div>';
     $('#rdBody').innerHTML = html;
+    initFields();
     $('#readerLayer').hidden = false;
     $('#rdScroll').scrollTop = 0;
     lastFocus = document.activeElement;
@@ -2397,6 +2545,8 @@ body.modal-open{overflow:hidden}
     if (sumBtn) { openLesson(sumBtn.getAttribute('data-sum')); return; }
     var copyBtn = t.closest('.rd-copy');
     if (copyBtn) { copyPrompt(Number(copyBtn.getAttribute('data-copy'))); return; }
+    var ckBtn = t.closest('.rd-ck[data-ckk]');
+    if (ckBtn) { toggleCk(ckBtn); return; }
     var goBtn = t.closest('[data-goto]');
     if (goBtn) { gotoPage(Number(goBtn.getAttribute('data-goto'))); return; }
     var navBtn = t.closest('[data-rdnav]');
