@@ -388,7 +388,7 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
 /* ── 하단 고정 네비게이션 ── */
 .tabbar{
   position:fixed; left:0; right:0; bottom:0; z-index:60;
-  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  display:grid; grid-template-columns:repeat(5, minmax(0,1fr));
   background:rgba(255,255,255,.96);
   -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
   border-top:1px solid #E6DFD0;
@@ -1746,6 +1746,177 @@ body.modal-open{overflow:hidden}
 .rd-logobar .dy-logo-img{height:22px !important;width:auto !important;}
 .dy-logo-img{height:28px;width:auto;display:block;object-fit:contain;}
 @media (min-width:900px){.dy-logo-img{height:32px;}}
+
+/* ══════════════════════════════════════════════════════════════
+   모의시험 — AI활용지도자 1·2급 30문항 (시작 · 풀이 · 채점 · 해설)
+   ══════════════════════════════════════════════════════════════ */
+.exam-banner{
+  display:flex; align-items:center; gap:10px; width:100%;
+  margin:10px 0 14px; padding:15px 16px; border:0; border-radius:20px; text-align:left;
+  cursor:pointer; color:#FFFFFF;
+  background:linear-gradient(135deg,#17326E 0%,#1B56C4 58%,#2B6FE0 100%);
+  box-shadow:0 12px 24px -16px rgba(16,34,72,.75), inset 0 0 0 1.5px rgba(255,255,255,.16);
+  transition:transform .12s ease-out;
+}
+.exam-banner:active{transform:scale(.985)}
+.exam-banner-tx{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px}
+.exam-banner-tx b{display:block; font-size:17px; font-weight:900; letter-spacing:-.01em; line-height:1.3}
+.exam-banner-tx span{display:block; font-size:12.5px; font-weight:600; color:rgba(255,255,255,.88); line-height:1.4}
+.exam-banner-go{flex:0 0 auto; font-size:24px; font-weight:800; line-height:1; opacity:.9}
+
+/* 모의시험 화면 맨 위 중앙 DY EDU LAB 로고 바 — 스크롤해도 서재 헤더 바로 아래에 붙어 있다 */
+.exam-logobar{
+  position:sticky; top:61px; z-index:40;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  max-width:680px; height:40px; margin:0 auto 12px; padding:0 12px;
+  border:1px solid #E6DCC8; border-radius:14px;
+  background:rgba(252,246,234,.94);
+  -webkit-backdrop-filter:blur(10px) saturate(1.15); backdrop-filter:blur(10px) saturate(1.15);
+}
+.exam-logobar .dy-logo-img{height:22px !important; width:auto !important}
+@media (min-width:760px){ .exam-logobar{top:79px} }
+
+.ex-wrap{max-width:680px; margin:0 auto; padding-bottom:8px}
+.ex-kicker{display:block; font-size:12.5px; font-weight:800; letter-spacing:.02em; color:#1B56C4}
+.ex-head{padding:4px 2px 12px}
+.ex-title{margin:4px 0 4px; font-size:27px; font-weight:900; letter-spacing:-.02em; line-height:1.2; color:var(--ink)}
+.ex-sub{margin:0; font-size:13.5px; color:var(--quiet); line-height:1.5}
+
+.ex-best{
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px;
+  padding:14px 16px; border-radius:18px; background:var(--card); border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.ex-best-k{font-size:12.5px; font-weight:800; color:var(--quiet)}
+.ex-best b{font-size:24px; font-weight:900; color:#1B56C4; letter-spacing:-.01em}
+.ex-best span:last-child{font-size:12.5px; color:var(--quiet)}
+.ex-best-off b{font-size:17px; color:var(--quiet)}
+
+.ex-pass{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px;
+  margin:10px 0 16px; padding:12px 16px; border-radius:16px;
+  background:var(--gold-soft); border:1px solid var(--gold);
+}
+.ex-pass b{font-size:15px; font-weight:900; color:var(--gold-ink)}
+.ex-pass span{font-size:12.5px; color:var(--quiet)}
+
+.ex-modes{display:flex; flex-direction:column; gap:10px}
+.ex-mode{
+  display:flex; align-items:center; gap:12px; width:100%; min-height:66px;
+  padding:14px 16px; border-radius:18px; border:1.5px solid var(--line);
+  background:var(--card); color:var(--ink); text-align:left; cursor:pointer;
+  box-shadow:var(--shadow); transition:transform .12s ease-out;
+}
+.ex-mode:active{transform:scale(.985)}
+.ex-mode-tx{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px}
+.ex-mode-tx b{font-size:18px; font-weight:900; letter-spacing:-.01em}
+.ex-mode-tx span{font-size:12.5px; color:var(--quiet)}
+.ex-mode-go{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:56px; height:36px; padding:0 12px; border-radius:999px; background:#1B56C4; color:#FFFFFF; font-size:13px; font-weight:900; white-space:nowrap}
+.ex-mode-all{border-color:#1B56C4; background:linear-gradient(180deg,#F4F8FF,var(--card))}
+.ex-tips{margin:16px 2px 0; padding:14px 16px; border-radius:16px; background:var(--fill); color:var(--quiet); font-size:12.5px; line-height:1.65}
+.ex-tips b{display:block; color:var(--ink); font-size:13px; margin-bottom:4px}
+
+.ex-top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:2px 2px 8px}
+.ex-mode-tag{display:inline-flex; align-items:center; min-height:28px; padding:0 11px; border-radius:999px; background:#E1EEFF; color:#1B56C4; font-size:12.5px; font-weight:900; white-space:nowrap}
+.ex-prog-n{font-size:14px; font-weight:800; color:var(--quiet); white-space:nowrap}
+.ex-prog-n b{font-size:19px; font-weight:900; color:var(--ink)}
+.ex-bar{height:10px; border-radius:999px; background:var(--fill); overflow:hidden; margin:0 0 14px}
+.ex-bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#1B56C4,#2B6FE0); transition:width .2s ease-out}
+
+.ex-qcard{padding:18px 16px 16px; border-radius:22px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow)}
+.ex-qmeta{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.ex-lv{display:inline-flex; align-items:center; min-height:24px; padding:0 9px; border-radius:999px; font-size:11.5px; font-weight:900; white-space:nowrap}
+.ex-lv2{background:#E1EEFF; color:#1B56C4}
+.ex-lv1{background:#F8EED6; color:#7A5A12}
+.ex-src{font-size:12px; font-weight:700; color:var(--faint)}
+.ex-q{margin:0 0 14px; font-size:19px; font-weight:900; line-height:1.45; letter-spacing:-.01em; color:var(--ink)}
+.ex-opts{display:flex; flex-direction:column; gap:10px}
+.ex-opt{
+  display:flex; align-items:flex-start; gap:10px; width:100%; min-height:56px;
+  padding:14px 14px; border-radius:16px; border:1.5px solid var(--line);
+  background:var(--card); color:var(--ink); text-align:left; cursor:pointer;
+  font-size:15.5px; font-weight:600; line-height:1.5;
+  transition:border-color .12s, background .12s, transform .08s ease-out;
+}
+.ex-opt:active{transform:scale(.99)}
+.ex-opt.on{border-color:#1B56C4; background:#EEF4FF; box-shadow:inset 0 0 0 1px #1B56C4}
+.ex-num{flex:0 0 auto; font-size:18px; font-weight:900; line-height:1.25; color:#1B56C4}
+.ex-otx{flex:1 1 auto; min-width:0}
+.ex-warn{margin:12px 2px 0; font-size:12.5px; font-weight:700; color:#A23B4B}
+
+.ex-nav{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+.ex-btn{
+  display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:0 14px;
+  border-radius:16px; border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+  font-size:16.5px; font-weight:900; cursor:pointer; text-align:center;
+  transition:transform .1s ease-out;
+}
+.ex-btn:active{transform:scale(.98)}
+.ex-btn[disabled]{opacity:.38; cursor:default}
+.ex-btn-main{background:#1B56C4; border-color:#1B56C4; color:#FFFFFF}
+.ex-btn-soft{background:var(--fill); border-color:transparent}
+
+.ex-loading{padding:28px 8px; text-align:center; color:var(--quiet); font-size:14px}
+
+/* 결과 */
+.ex-sccard{
+  position:relative; overflow:hidden; padding:22px 18px 20px; border-radius:24px; color:#FFFFFF; text-align:center;
+  background:linear-gradient(180deg,#122447 0%, #17315F 55%, #1B3A70 100%);
+  box-shadow:0 14px 28px -16px rgba(16,34,72,.65), inset 0 0 0 1.5px rgba(88,120,180,.35);
+}
+.ex-sccard .ex-kicker{color:#A9C4F5}
+.ex-score{display:flex; align-items:baseline; justify-content:center; gap:4px; margin:6px 0 8px}
+.ex-score b{font-size:64px; font-weight:900; line-height:1; letter-spacing:-.03em; color:#FFFFFF}
+.ex-score small{font-size:20px; font-weight:800; color:#E8C67A}
+.ex-badge{display:inline-flex; align-items:center; justify-content:center; min-width:96px; min-height:40px; padding:0 20px; border-radius:999px; font-size:19px; font-weight:900; letter-spacing:.02em}
+.ex-badge.pass{background:#E2F0E9; color:#14604A}
+.ex-badge.fail{background:#FFE1DC; color:#A1222F}
+.ex-count{margin:12px 0 0; font-size:15px; font-weight:800; color:#FFFFFF}
+.ex-passline{margin:4px 0 0; font-size:12.5px; color:rgba(255,255,255,.72)}
+.ex-newbest{display:inline-block; margin:10px 0 0; padding:5px 12px; border-radius:999px; background:rgba(232,198,122,.18); color:#E8C67A; font-size:12.5px; font-weight:900}
+.ex-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 4px}
+.ex-toggle{display:flex; gap:8px; margin:14px 0 12px}
+.ex-tg{flex:1 1 0; min-height:46px; padding:6px 8px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); color:var(--quiet); font-size:13px; font-weight:800; cursor:pointer; line-height:1.3}
+.ex-tg.active{background:#1B56C4; border-color:#1B56C4; color:#FFFFFF}
+.ex-review{display:flex; flex-direction:column; gap:12px}
+.ex-rv{padding:15px 15px 14px; border-radius:18px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow)}
+.ex-rv-top{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+.ex-rv-no{display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:24px; padding:0 6px; border-radius:8px; background:var(--key); color:var(--on-key); font-size:12px; font-weight:900}
+.ex-mark{margin-left:auto; font-size:12px; font-weight:900; padding:3px 9px; border-radius:999px; white-space:nowrap}
+.ex-mark.good{background:#E2F0E9; color:#14604A}
+.ex-mark.bad{background:#FFE1DC; color:#A1222F}
+.ex-rv-q{margin:0 0 10px; font-size:15.5px; font-weight:800; line-height:1.5; color:var(--ink)}
+.ex-ans{display:flex; gap:6px; align-items:baseline; flex-wrap:wrap; padding:9px 11px; border-radius:12px; font-size:13.5px; line-height:1.5; margin-bottom:6px}
+.ex-ans b{flex:0 0 auto; font-weight:900}
+.ex-ans.mine-bad{background:#FFF3F0; color:#8C1D2A; border:1px solid #F3CFC8}
+.ex-ans.mine-good{background:#EEF8F3; color:#14594A; border:1px solid #C5E3D6}
+.ex-ans.right{background:var(--fill); color:var(--ink); border:1px solid var(--line)}
+.ex-exp{margin:8px 0 0; font-size:13.5px; line-height:1.65; color:var(--ink)}
+.ex-exp span{display:inline-block; margin-right:6px; padding:1px 8px; border-radius:999px; background:var(--gold-soft); color:var(--gold-ink); font-size:11.5px; font-weight:900}
+.ex-srcline{margin:8px 0 0; font-size:12px; font-weight:700; color:var(--faint)}
+.ex-rv-empty{padding:24px 12px; text-align:center; color:var(--quiet); font-size:14px}
+.ex-again-big{margin-top:14px}
+
+@media (prefers-color-scheme: dark){
+  .exam-logobar{background:rgba(20,30,52,.94); border-color:#22304C}
+  .ex-opt.on{background:#182A4A; border-color:#8BB6FF; box-shadow:inset 0 0 0 1px #8BB6FF}
+  .ex-num{color:#8BB6FF}
+  .ex-mode-all{background:linear-gradient(180deg,#182A4A,var(--card)); border-color:#8BB6FF}
+  .ex-mode-go{background:#2F6BE0}
+  .ex-btn-main{background:#2F6BE0; border-color:#2F6BE0}
+  .ex-tg.active{background:#2F6BE0; border-color:#2F6BE0}
+  .ex-mode-tag{background:#1E3A66; color:#8BB6FF}
+  .ex-lv2{background:#1E3A66; color:#8BB6FF}
+  .ex-lv1{background:rgba(232,198,122,.16); color:#E8C67A}
+  .ex-best b{color:#8BB6FF}
+  .ex-kicker{color:#8BB6FF}
+  .ex-ans.mine-bad{background:#3A1C22; color:#FFB4AE; border-color:#5A2A33}
+  .ex-ans.mine-good{background:#123326; color:#8FE0BF; border-color:#1F4A38}
+  .ex-warn{color:#FF9C93}
+  .ex-badge.pass{background:#1E5A44; color:#D8F5E7}
+  .ex-badge.fail{background:#6A1F2B; color:#FFE1DC}
+}
+
 </style>
 <style id="kkumitda-brand-line">
 /* 꿈잇다 최강본부 상단 녹색 라인과 이어지는 얇은 브랜드 선 */
@@ -1813,6 +1984,11 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
 
       <div id="shelfHome">
         <div id="continueBar"></div>
+
+        <button type="button" class="exam-banner" id="examBanner" data-tab="exam" aria-label="모의시험 30문항 도전하기 — AI활용지도자 1·2급">
+          <span class="exam-banner-tx"><b>📝 모의시험 30문항 도전하기</b><span>4지선다 · 60점 이상 합격 · 다 풀면 바로 채점과 쉬운 해설</span></span>
+          <span class="exam-banner-go" aria-hidden="true">›</span>
+        </button>
 
         <section class="shelf-sec shelf-feat" aria-label="지금 주목할 실전서">
           <div class="shelf-head"><h2>지금 주목할 실전서</h2><span class="sh-note hot">AI 비서 4대장 포함</span></div>
@@ -1916,6 +2092,16 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
       <div id="dictList"></div>
     </section>
 
+    <!-- ── 4-2. 모의시험 (AI활용지도자 1·2급 30문항) ── -->
+    <section class="view" id="view-exam" aria-label="모의시험" hidden>
+      <div class="exam-logobar" aria-label="DY EDU LAB AI 서재 모의시험">
+        <span class="rd-logomark"><img src="img/dy_mark_real.png" alt="DY EDU LAB" class="dy-logo-img"></span>
+        <span class="rd-logoword">DY EDU LAB</span>
+        <span class="rd-logosub">AI 서재</span>
+      </div>
+      <div id="examRoot"></div>
+    </section>
+
     <!-- ── 5. 회원 모드 (숨김) ── -->
     <section class="view" id="view-member" aria-label="회원 모드" hidden>
       <div class="page-head">
@@ -1964,6 +2150,9 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
     </button>
     <button type="button" class="tab" data-tab="dict">
       <i class="tab-dot" aria-hidden="true"></i><span>용어 사전</span>
+    </button>
+    <button type="button" class="tab" data-tab="exam">
+      <i class="tab-dot" aria-hidden="true"></i><span>모의시험</span>
     </button>
   </nav>
 
@@ -2018,6 +2207,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
 <script src="data_b2.js"></script>
 <script src="data_b3.js"></script>
 <script src="data_b4.js"></script>
+<script src="data_exam30.js"></script>
 <script>
 /* 2주 속성편 데이터(data_fast14.js)는 따로 만들어지는 파일이라, 있을 때만 조용히 불러온다. */
 (function () {
@@ -3003,6 +3193,216 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
       : '<p class="empty">찾는 용어가 없어요. 영어·한글·뜻 중 어느 말로든 다시 찾아보세요.</p>';
   }
 
+  /* ── 모의시험: AI활용지도자 1·2급 30문항 (data_exam30.js) ── */
+  var EXAM_BEST_KEY = 'dyl.exam.best';
+  var EXAM_CIRC = ['①', '②', '③', '④'];
+  var EXAM = { screen: 'start', mode: 'all', list: [], idx: 0, answers: [], filter: 'wrong', best: null, result: null, newBest: false };
+
+  function examAll() {
+    var src = window.DYL_EXAM30;
+    if (!Array.isArray(src)) return [];
+    return src.filter(function (q) { return q && q.q && q.opts && q.opts.length === 4 && typeof q.ans === 'number'; });
+  }
+  function examByMode(mode) {
+    var all = examAll();
+    if (mode === 'lv2') return all.filter(function (q) { return q.lv === '2급'; });
+    if (mode === 'lv1') return all.filter(function (q) { return q.lv === '1급'; });
+    return all.slice();
+  }
+  function examModeLabel(mode) {
+    if (mode === 'lv2') return '2급(18)';
+    if (mode === 'lv1') return '1급(12)';
+    return '30문항 전체';
+  }
+  function examReadBest() {
+    try {
+      var j = JSON.parse(localStorage.getItem(EXAM_BEST_KEY) || 'null');
+      if (j && typeof j.score === 'number') return j;
+    } catch (e) {}
+    return null;
+  }
+  function examToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function examScore(correct, total) { return total ? Math.round(correct / total * 100) : 0; }
+
+  function renderExamTab() {
+    if (!EXAM.best) EXAM.best = examReadBest();
+    if (!examAll().length) {
+      var r0 = $('#examRoot');
+      if (r0) r0.innerHTML = '<div class="ex-wrap"><p class="ex-loading">모의시험 문항을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p></div>';
+      return;
+    }
+    if (EXAM.screen === 'quiz' && EXAM.list.length) renderExamQuiz();
+    else if (EXAM.screen === 'result' && EXAM.list.length && EXAM.result) renderExamResult();
+    else { EXAM.screen = 'start'; renderExamStart(); }
+  }
+
+  function renderExamStart() {
+    var all = examAll();
+    var n2 = all.filter(function (q) { return q.lv === '2급'; }).length;
+    var n1 = all.filter(function (q) { return q.lv === '1급'; }).length;
+    var b = EXAM.best;
+    var bestHTML = b
+      ? '<div class="ex-best"><span class="ex-best-k">최근 최고 점수</span><b>' + b.score + '점</b><span>' + esc(examModeLabel(b.mode)) + ' · ' + b.correct + ' / ' + b.total + ' 맞음' + (b.at ? ' · ' + esc(b.at) : '') + '</span></div>'
+      : '<div class="ex-best ex-best-off"><span class="ex-best-k">최근 최고 점수</span><b>아직 없음</b><span>첫 도전을 기다려요</span></div>';
+    $('#examRoot').innerHTML =
+      '<div class="ex-wrap">' +
+        '<div class="ex-head">' +
+          '<span class="ex-kicker">DY에듀랩 AI활용지도자 1·2급</span>' +
+          '<h2 class="ex-title">실전 모의시험</h2>' +
+          '<p class="ex-sub">' + all.length + '문항 · 4지선다 · 다 풀고 나면 바로 채점과 쉬운 해설</p>' +
+        '</div>' +
+        bestHTML +
+        '<div class="ex-pass"><b>합격 기준 60점 이상</b><span>맞은 수 ÷ 푼 문항 수 × 100 · 100점 환산</span></div>' +
+        '<div class="ex-modes">' +
+          '<button type="button" class="ex-mode ex-mode-all" data-exmode="all"><span class="ex-mode-tx"><b>30문항 전체</b><span>1~4권 + 2주 속성편 한 번에 (' + all.length + '문항)</span></span><span class="ex-mode-go">시작</span></button>' +
+          '<button type="button" class="ex-mode" data-exmode="lv2"><span class="ex-mode-tx"><b>2급(18)</b><span>2급 기본 ' + n2 + '문항 — 기초·질문법·업무 비서</span></span><span class="ex-mode-go">시작</span></button>' +
+          '<button type="button" class="ex-mode" data-exmode="lv1"><span class="ex-mode-tx"><b>1급(12)</b><span>1급 심화·지도 ' + n1 + '문항 — 검수·응용·2주 속성편</span></span><span class="ex-mode-go">시작</span></button>' +
+        '</div>' +
+        '<div class="ex-tips"><b>이렇게 풀어요</b>보기 ①~④ 중 하나를 누르면 답이 저장돼요. ‘이전’·‘다음’으로 오가도 고른 답은 그대로 남고, 마지막 문항에서 ‘채점하기’를 누르면 끝나요. 틀린 문제는 결과 화면에서 정답·쉬운 해설·출처로 다시 볼 수 있어요.</div>' +
+      '</div>';
+  }
+
+  function startExam(mode) {
+    var list = examByMode(mode);
+    if (!list.length) { toast('모의시험 문항을 찾지 못했어요'); return; }
+    EXAM.mode = mode; EXAM.list = list; EXAM.idx = 0; EXAM.answers = [];
+    for (var i = 0; i < list.length; i++) EXAM.answers.push(null);
+    EXAM.result = null; EXAM.newBest = false; EXAM.filter = 'wrong'; EXAM.screen = 'quiz';
+    renderExamQuiz();
+    window.scrollTo(0, 0);
+  }
+
+  function renderExamQuiz() {
+    var list = EXAM.list, i = EXAM.idx, q = list[i], n = list.length;
+    var picked = EXAM.answers[i];
+    var left = 0;
+    for (var k = 0; k < n; k++) if (EXAM.answers[k] == null) left++;
+    var opts = q.opts.map(function (o, oi) {
+      var on = picked === oi;
+      return '<button type="button" class="ex-opt' + (on ? ' on' : '') + '" data-exopt="' + oi + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '"><span class="ex-num" aria-hidden="true">' + EXAM_CIRC[oi] + '</span><span class="ex-otx">' + esc(o) + '</span></button>';
+    }).join('');
+    var last = i === n - 1;
+    $('#examRoot').innerHTML =
+      '<div class="ex-wrap ex-quiz">' +
+        '<div class="ex-top"><span class="ex-mode-tag">' + esc(examModeLabel(EXAM.mode)) + '</span><span class="ex-prog-n" aria-live="polite"><b>' + (i + 1) + '</b> / ' + n + '</span></div>' +
+        '<div class="ex-bar" role="progressbar" aria-label="풀이 진행" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (i + 1) + '"><i style="width:' + ((i + 1) / n * 100).toFixed(1) + '%"></i></div>' +
+        '<div class="ex-qcard">' +
+          '<div class="ex-qmeta"><span class="ex-lv ' + (q.lv === '1급' ? 'ex-lv1' : 'ex-lv2') + '">' + esc(q.lv) + '</span><span class="ex-src">' + esc(q.src) + '</span></div>' +
+          '<h2 class="ex-q" id="exQ">' + esc(q.q) + '</h2>' +
+          '<div class="ex-opts" role="radiogroup" aria-labelledby="exQ">' + opts + '</div>' +
+          (last && left > 0 ? '<p class="ex-warn">안 고른 문제 ' + left + '개는 틀린 것으로 계산해요.</p>' : '') +
+        '</div>' +
+        '<div class="ex-nav">' +
+          '<button type="button" class="ex-btn ex-btn-soft" data-exnav="prev"' + (i === 0 ? ' disabled' : '') + '>이전</button>' +
+          (last
+            ? '<button type="button" class="ex-btn ex-btn-main" data-exgrade="1">채점하기</button>'
+            : '<button type="button" class="ex-btn ex-btn-main" data-exnav="next">다음</button>') +
+        '</div>' +
+      '</div>';
+  }
+
+  function pickExamOpt(oi) {
+    if (EXAM.screen !== 'quiz') return;
+    EXAM.answers[EXAM.idx] = oi;
+    $$('.ex-opt').forEach(function (b) {
+      var on = Number(b.getAttribute('data-exopt')) === oi;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (EXAM.idx === EXAM.list.length - 1) {
+      var left = 0;
+      for (var k = 0; k < EXAM.list.length; k++) if (EXAM.answers[k] == null) left++;
+      var card = $('.ex-qcard'), w = $('.ex-warn');
+      if (w && w.parentNode) w.parentNode.removeChild(w);
+      if (left > 0 && card) card.insertAdjacentHTML('beforeend', '<p class="ex-warn">안 고른 문제 ' + left + '개는 틀린 것으로 계산해요.</p>');
+    }
+  }
+
+  function moveExam(dir) {
+    if (EXAM.screen !== 'quiz') return;
+    var n = EXAM.list.length;
+    var ni = EXAM.idx + (dir === 'prev' ? -1 : 1);
+    if (ni < 0) ni = 0;
+    if (ni > n - 1) ni = n - 1;
+    if (ni === EXAM.idx) return;
+    EXAM.idx = ni;
+    renderExamQuiz();
+    window.scrollTo(0, 0);
+  }
+
+  function gradeExam() {
+    if (EXAM.screen !== 'quiz') return;
+    var list = EXAM.list, n = list.length, correct = 0, wrong = [];
+    for (var i = 0; i < n; i++) {
+      if (EXAM.answers[i] === list[i].ans) correct++; else wrong.push(i);
+    }
+    var score = examScore(correct, n);
+    EXAM.result = { score: score, correct: correct, total: n, wrong: wrong, pass: score >= 60 };
+    var prev = examReadBest();
+    EXAM.newBest = false;
+    if (!prev || score > prev.score) {
+      var rec = { score: score, correct: correct, total: n, mode: EXAM.mode, at: examToday() };
+      try { localStorage.setItem(EXAM_BEST_KEY, JSON.stringify(rec)); } catch (e) {}
+      EXAM.best = rec; EXAM.newBest = true;
+    } else { EXAM.best = prev; }
+    EXAM.filter = wrong.length ? 'wrong' : 'all';
+    EXAM.screen = 'result';
+    renderExamResult();
+    window.scrollTo(0, 0);
+  }
+
+  function examReviewItem(q, i) {
+    var mine = EXAM.answers[i];
+    var ok = mine === q.ans;
+    var myTxt = (mine == null) ? '안 골랐어요' : (EXAM_CIRC[mine] + ' ' + esc(q.opts[mine]));
+    return '<article class="ex-rv">' +
+      '<div class="ex-rv-top"><span class="ex-rv-no">' + pad2(q.id) + '</span>' +
+        '<span class="ex-lv ' + (q.lv === '1급' ? 'ex-lv1' : 'ex-lv2') + '">' + esc(q.lv) + '</span>' +
+        '<span class="ex-src">' + esc(q.src) + '</span>' +
+        '<span class="ex-mark ' + (ok ? 'good' : 'bad') + '">' + (ok ? '맞음' : '틀림') + '</span></div>' +
+      '<h3 class="ex-rv-q">' + esc(q.q) + '</h3>' +
+      '<div class="ex-ans ' + (ok ? 'mine-good' : 'mine-bad') + '"><b>내 답</b><span>' + myTxt + '</span></div>' +
+      '<div class="ex-ans right"><b>정답</b><span>' + EXAM_CIRC[q.ans] + ' ' + esc(q.opts[q.ans]) + '</span></div>' +
+      '<p class="ex-exp"><span>쉬운 해설</span>' + esc(q.exp) + '</p>' +
+      '<p class="ex-srcline">출처 · ' + esc(q.src) + '</p>' +
+    '</article>';
+  }
+
+  function renderExamResult() {
+    var r = EXAM.result, list = EXAM.list, n = list.length;
+    if (!r) return;
+    var wrongN = r.wrong.length;
+    var b = EXAM.best;
+    var idxs = [];
+    for (var i = 0; i < n; i++) if (EXAM.filter === 'all' || EXAM.answers[i] !== list[i].ans) idxs.push(i);
+    var items = idxs.map(function (i) { return examReviewItem(list[i], i); }).join('');
+    var reviewHTML = items || '<div class="ex-rv-empty">틀린 문제가 없어요. 전부 맞혔어요! 🎉</div>';
+    $('#examRoot').innerHTML =
+      '<div class="ex-wrap ex-result">' +
+        '<div class="ex-sccard">' +
+          '<span class="ex-kicker">채점 결과 · ' + esc(examModeLabel(EXAM.mode)) + '</span>' +
+          '<div class="ex-score"><b>' + r.score + '</b><small>점</small></div>' +
+          '<div class="ex-badge ' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? '합격' : '불합격') + '</div>' +
+          '<p class="ex-count">' + r.correct + ' / ' + r.total + ' 맞음 · 틀린 문제 ' + wrongN + '개</p>' +
+          '<p class="ex-passline">합격 기준 60점 이상 · 100점 환산</p>' +
+          (EXAM.newBest ? '<p class="ex-newbest">🎉 새 최고 점수!</p>' : (b ? '<p class="ex-newbest">최근 최고 점수 ' + b.score + '점</p>' : '')) +
+        '</div>' +
+        '<div class="ex-actions">' +
+          '<button type="button" class="ex-btn ex-btn-main" data-exagain="1">다시 풀기</button>' +
+          '<button type="button" class="ex-btn ex-btn-soft" data-exstart="1">범위 고르기</button>' +
+        '</div>' +
+        '<div class="ex-toggle" role="tablist" aria-label="해설 보기 범위">' +
+          '<button type="button" role="tab" class="ex-tg' + (EXAM.filter === 'wrong' ? ' active' : '') + '" aria-selected="' + (EXAM.filter === 'wrong') + '" data-exfilter="wrong">틀린 문제만 보기 (' + wrongN + ')</button>' +
+          '<button type="button" role="tab" class="ex-tg' + (EXAM.filter === 'all' ? ' active' : '') + '" aria-selected="' + (EXAM.filter === 'all') + '" data-exfilter="all">전체 해설 보기</button>' +
+        '</div>' +
+        '<div class="ex-review">' + reviewHTML + '</div>' +
+        '<button type="button" class="ex-btn ex-btn-main ex-again-big" data-exagain="1" style="display:flex;width:100%">다시 풀기</button>' +
+      '</div>';
+  }
+
   /* ── 탭 ── */
   function switchTab(tab) {
     state.tab = tab;
@@ -3016,6 +3416,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
     if (tab === 'search') renderSearch();
     if (tab === 'bm') renderBm();
     if (tab === 'dict') renderDict();
+    if (tab === 'exam') renderExamTab();
     window.scrollTo(0, 0);
   }
 
@@ -3063,6 +3464,17 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
     if (!t || !t.closest) return;
     var tabBtn = t.closest('[data-tab]');
     if (tabBtn) { switchTab(tabBtn.getAttribute('data-tab')); return; }
+    var exModeBtn = t.closest('[data-exmode]');
+    if (exModeBtn) { startExam(exModeBtn.getAttribute('data-exmode')); return; }
+    var exOptBtn = t.closest('[data-exopt]');
+    if (exOptBtn) { pickExamOpt(Number(exOptBtn.getAttribute('data-exopt'))); return; }
+    var exNavBtn = t.closest('[data-exnav]');
+    if (exNavBtn) { moveExam(exNavBtn.getAttribute('data-exnav')); return; }
+    if (t.closest('[data-exgrade]')) { gradeExam(); return; }
+    if (t.closest('[data-exagain]')) { startExam(EXAM.mode); return; }
+    if (t.closest('[data-exstart]')) { EXAM.screen = 'start'; EXAM.result = null; renderExamStart(); window.scrollTo(0, 0); return; }
+    var exFilterBtn = t.closest('[data-exfilter]');
+    if (exFilterBtn) { EXAM.filter = exFilterBtn.getAttribute('data-exfilter'); var exY = window.pageYOffset || 0; renderExamResult(); window.scrollTo(0, exY); return; }
     if (t.closest('#fastOpen') || t.closest('#fastBook')) { openFast14(); return; }
     var contBtn = t.closest('[data-cont]');
     if (contBtn) { jumpTo(contBtn.getAttribute('data-cont'), Number(contBtn.getAttribute('data-contp')) || 0); return; }
