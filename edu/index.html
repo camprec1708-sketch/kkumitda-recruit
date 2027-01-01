@@ -2180,6 +2180,30 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
 .tabbar > button, .tabbar > a { min-width: 0 !important; padding-left: 1px !important; padding-right: 1px !important; font-size: 10.5px !important; white-space: nowrap !important; }
 .site-head { max-width: 100% !important; overflow: hidden !important; }
 </style>
+
+<style id="kkumitda-shelf-density">
+/* 서재 첫 화면 밀도 조정: 자격 과정은 여유 있게, 책은 한눈에 */
+.exjump{max-width:920px!important;margin:18px auto 24px!important;padding:18px 20px!important}
+.exjump-h{margin:0 2px 14px!important}
+.exjump-h b{font-size:16px!important}
+.exjump-h span{font-size:12px!important}
+.exjump-chips{gap:12px 18px!important}
+.exjump-chips .exj-chip{min-height:48px!important;font-size:14px!important;padding:0 14px!important}
+@media (min-width:760px){
+  .shelf-sec{margin-top:30px!important}
+  .shelf-head{margin-bottom:14px!important}
+  .shelf-head h2{font-size:27px!important}
+  .shelf-row{max-width:980px!important;margin:0 auto!important;gap:12px 30px!important;padding:0 20px 22px!important}
+  .shelf-cell .bkbtn{width:100%!important;max-width:260px!important}
+  .shelf-exams{gap:7px!important}
+  .shelf-exams .exj-chip{min-height:36px!important;font-size:11px!important;padding:0 9px!important}
+}
+@media (max-width:759px){
+  .exjump{margin-top:14px!important;padding:14px 12px!important}
+  .exjump-chips{gap:9px!important}
+  .exjump-chips .exj-chip{min-height:46px!important;font-size:12.5px!important}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
