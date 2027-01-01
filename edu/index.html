@@ -2286,6 +2286,64 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
   .rd-ck-hint,.rd-ckres-lab{font-size:13px!important}
 }
 </style>
+<style id="kkumitda-front10-rebuild">
+/* 1~10 전면 수정: 책장·실전서·시험·강의목록 가독성/정렬 */
+.shelf-row{gap:18px 28px!important;align-items:start!important;padding-bottom:26px!important}
+.shelf-cell{gap:11px!important}
+.shelf-cell .bkbtn{max-width:220px!important}
+.shelf-exams{gap:10px!important;margin-top:10px!important}
+.shelf-exams .exj-chip{
+  min-height:48px!important;padding:0 18px!important;font-size:15px!important;
+  border-width:2px!important;white-space:nowrap!important
+}
+.shelf-exam-note{font-size:14px!important;line-height:1.45!important;margin-top:2px!important}
+.shelf-board{margin-top:4px!important}
+.feature{align-items:center!important}
+.feature-book{flex:0 0 220px!important;max-width:220px!important}
+.feature-txt{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+.feat-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:16px auto 0!important}
+.feat-exam-bar{min-height:88px!important;padding:17px 21px!important;margin-top:18px!important}
+.feat-exam-tx{gap:5px!important}
+.feat-exam-tx b{font-size:19px!important;line-height:1.4!important}
+.feat-exam-tx span{font-size:14px!important;line-height:1.55!important}
+.feat-exam-go{font-size:30px!important}
+.lr-open{min-height:72px!important;gap:15px!important}
+.lr-title{font-size:19px!important;line-height:1.45!important}
+.lr-meta{font-size:14.5px!important;line-height:1.5!important}
+.lr-no{width:44px!important;height:44px!important;flex-basis:44px!important;font-size:16px!important}
+.tab{min-height:68px!important;font-size:14px!important;gap:6px!important}
+.backbtn{min-height:50px!important;font-size:16px!important}
+@media (max-width:759px){
+  .shelf-row{gap:16px!important;padding:0 8px 24px!important}
+  .shelf-cell .bkbtn{max-width:150px!important}
+  .shelf-exams{gap:8px!important;margin-top:8px!important}
+  .shelf-exams .exj-chip{min-height:45px!important;padding:0 13px!important;font-size:13.5px!important}
+  .shelf-exam-note{font-size:13px!important}
+  .feature{flex-direction:column!important;gap:18px!important;padding:10px 8px 0!important}
+  .feature-book{flex:0 0 auto!important;width:72%!important;max-width:210px!important}
+  .feature-txt{width:100%!important}
+  .feat-title{font-size:26px!important}
+  .feat-sub{font-size:17px!important}
+  .feat-desc{font-size:14px!important;line-height:1.6!important}
+  .feat-btn{min-height:50px!important;font-size:17px!important;margin-top:14px!important}
+  .feat-exam-bar{min-height:82px!important;padding:14px 15px!important;margin-top:16px!important}
+  .feat-exam-tx b{font-size:16px!important}
+  .feat-exam-tx span{font-size:13px!important}
+  .feat-exam-go{font-size:26px!important}
+  .lr-open{min-height:70px!important}
+  .lr-title{font-size:18px!important}
+  .lr-meta{font-size:14px!important}
+  .lr-no{width:42px!important;height:42px!important;flex-basis:42px!important}
+  .tab{min-height:64px!important;font-size:13px!important;padding-left:1px!important;padding-right:1px!important}
+  .backbtn{font-size:15px!important}
+}
+@media (max-width:420px){
+  .shelf-row{grid-template-columns:1fr!important}
+  .shelf-cell .bkbtn{max-width:170px!important}
+  .feature-book{width:78%!important}
+  .tab{font-size:12px!important}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
