@@ -141,7 +141,7 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
   border:0; background:transparent; padding:4px 2px; cursor:pointer; text-align:left;
 }
 .brand-mark{flex:0 0 auto; width:37px; height:28px; display:block}
-.brand-mark svg{display:block; width:100%; height:100%}
+.brand-mark svg,.brand-mark img{display:block; width:100%; height:100%; object-fit:contain}
 .brand-word{font-size:13.5px; font-weight:900; letter-spacing:.035em; color:#17326E; white-space:nowrap}
 .brand-div{width:1px; height:15px; background:#C9D3E4; flex:0 0 auto}
 .brand-sub{font-size:15.5px; font-weight:800; letter-spacing:-.01em; color:#1B56C4; white-space:nowrap}
@@ -1743,6 +1743,9 @@ body.modal-open{overflow:hidden}
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important;animation:none !important}
 }
+.rd-logobar .dy-logo-img{height:22px !important;width:auto !important;}
+.dy-logo-img{height:28px;width:auto;display:block;object-fit:contain;}
+@media (min-width:900px){.dy-logo-img{height:32px;}}
 </style>
 <style id="kkumitda-brand-line">
 /* 꿈잇다 최강본부 상단 녹색 라인과 이어지는 얇은 브랜드 선 */
@@ -1783,7 +1786,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
 <header class="site-head">
   <div class="site-head-in">
     <button type="button" class="brand" data-tab="shelf" aria-label="DY EDU LAB AI 서재 — 서재 홈">
-      <span class="brand-mark"><svg viewBox="0 0 72 54" aria-hidden="true"><use href="#dy-logo"></use></svg></span>
+      <span class="brand-mark"><img src="img/dy_mark_real.png" alt="DY EDU LAB" class="dy-logo-img"></span>
       <span class="brand-word">DY EDU LAB</span>
       <span class="brand-div" aria-hidden="true"></span>
       <span class="brand-sub">AI 서재</span>
@@ -1979,7 +1982,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
 <div class="reader-layer" id="readerLayer" hidden>
   <div class="reader b1" id="readerEl" role="dialog" aria-modal="true" aria-labelledby="rdTitle">
     <button type="button" class="rd-logobar" id="rdLogoHome" aria-label="DY EDU LAB AI 서재 — 서재 홈으로 돌아가기">
-      <span class="rd-logomark"><svg viewBox="0 0 72 54" aria-hidden="true"><use href="#dy-logo"></use></svg></span>
+      <span class="rd-logomark"><img src="img/dy_mark_real.png" alt="DY EDU LAB" class="dy-logo-img"></span>
       <span class="rd-logoword">DY EDU LAB</span>
       <span class="rd-logosub">AI 서재</span>
     </button>
