@@ -2421,7 +2421,7 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
                 <span class="bkbtn-3d">
                   <span class="bkbtn-spine" aria-hidden="true"></span>
                   <span class="bkbtn-cover">
-                    <img src="img/cover_fast14.webp" alt="" decoding="async">
+                    <img src="img/cover_fast14.webp" alt="2주 속성편 실전 14일 표지" decoding="async">
                     <span class="bkbtn-shade" aria-hidden="true"></span>
                     <span class="bkbtn-brand">DY에듀랩 × 최강본부<i></i></span>
                     <span class="bkbtn-badge">속성</span>
@@ -2648,7 +2648,7 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     var s = document.createElement('script');
     s.src = 'data_fast14.js';
     s.onload = ready;
-    s.onerror = function () {};
+    s.onerror = function () {\n      var t = document.getElementById("toast");\n      if (t) { t.textContent = "속성편 자료를 불러오지 못했어요. 잠시 후 새로고침해 주세요."; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 4200); }\n    };
     document.head.appendChild(s);
   }
   if (typeof window.fetch === 'function') {
@@ -2750,7 +2750,7 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
       '<span class="bkbtn-3d">' +
         '<span class="bkbtn-spine" aria-hidden="true"></span>' +
         '<span class="bkbtn-cover">' +
-          '<img src="' + s.cover + '" alt="" decoding="async">' +
+          '<img src="' + s.cover + '" alt="AI 교육과정 책 표지" decoding="async">' +
           '<span class="bkbtn-shade" aria-hidden="true"></span>' +
           '<span class="bkbtn-brand">DY에듀랩 × 최강본부<i></i></span>' +
           '<span class="bkbtn-badge">' + s.badge + '</span>' +
@@ -2766,7 +2766,7 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     var s = bno === 5 ? FAST_STYLE : (BOOK3D[bno] || BOOK3D[1]);
     return '<span class="mini-3d" style="--sp:' + s.sp + '" aria-hidden="true">' +
       '<i class="mini-spine"></i>' +
-      '<img class="mini-cover" src="' + s.cover + '" alt="">' +
+      '<img class="mini-cover" src="' + s.cover + '" alt="AI 교육과정 책 미리보기">' +
       '<i class="mini-pages"></i>' +
     '</span>';
   }
@@ -4643,6 +4643,61 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
   renderBm();
   renderSearch();
   renderDict();
+})();
+</script>
+<script id="kkumitda-functionality-a11y">
+/* 11~18 전면 수정: 위치복원·뒤로가기·오류안내·접근성 */
+(function(){
+  'use strict';
+  function setToast(msg){
+    var t=document.getElementById('toast');
+    if(t){t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},4200);}
+  }
+  function labelButtons(){
+    document.querySelectorAll('button:not([aria-label])').forEach(function(b){
+      var label=(b.innerText||b.textContent||'').replace(/\s+/g,' ').trim();
+      if(!label){
+        var tab=b.getAttribute('data-tab'), book=b.getAttribute('data-book'), ex=b.getAttribute('data-bookexam');
+        label=tab?({shelf:'서재 홈',search:'본문 검색',bm:'책갈피',dict:'용어 사전',exam:'모의시험'}[tab]||'메뉴'):book?('책 '+book+'권 열기'):ex?('시험 열기'):'버튼';
+      }
+      b.setAttribute('aria-label',label);
+    });
+  }
+  function setHashFromClick(e){
+    var t=e.target.closest && e.target.closest('[data-tab],[data-book],[data-bookexam],#backToShelf');
+    if(!t) return;
+    var h='#shelf';
+    if(t.id==='backToShelf') h='#shelf';
+    else if(t.hasAttribute('data-tab')) h='#tab='+encodeURIComponent(t.getAttribute('data-tab'));
+    else if(t.hasAttribute('data-book')) h='#book='+encodeURIComponent(t.getAttribute('data-book'));
+    else if(t.hasAttribute('data-bookexam')) h='#exam='+encodeURIComponent(t.getAttribute('data-bookexam'));
+    if(location.hash!==h) history.pushState({edu:h},'',h);
+  }
+  function restoreHash(){
+    var h=location.hash||'#shelf', m;
+    if((m=h.match(/^#tab=(.+)$/))){
+      var b=document.querySelector('[data-tab="'+decodeURIComponent(m[1]).replace(/"/g,'')+'"]'); if(b) b.click(); return;
+    }
+    if((m=h.match(/^#book=(\d+)$/))){
+      var b=document.querySelector('[data-book="'+m[1]+'"]'); if(b) b.click(); return;
+    }
+    if((m=h.match(/^#exam=(.+)$/))){
+      var b=document.querySelector('[data-bookexam="'+decodeURIComponent(m[1]).replace(/"/g,'')+'"]'); if(b) b.click(); return;
+    }
+    if(h==='#shelf'){
+      var back=document.getElementById('backToShelf'); if(back && !document.getElementById('bookView').hidden) back.click();
+    }
+  }
+  document.addEventListener('click',setHashFromClick,true);
+  window.addEventListener('popstate',restoreHash);
+  window.addEventListener('hashchange',restoreHash);
+  labelButtons();
+  new MutationObserver(labelButtons).observe(document.body,{subtree:true,childList:true});
+  setTimeout(restoreHash,450);
+  setTimeout(function(){
+    if(!Array.isArray(window.DYL_BOOK_EXAMS)||window.DYL_BOOK_EXAMS.length<7)
+      setToast('시험 자료가 일부 준비되지 않았어요. 새로고침 후 다시 시도해 주세요.');
+  },1400);
 })();
 </script>
 </body>
