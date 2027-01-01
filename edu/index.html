@@ -275,9 +275,9 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
 /* 두 권씩 놓인 매대 */
 .shelf-row{
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px 14px;
-  justify-items:center; align-items:end; padding:0 4px; position:relative; z-index:1;
+  justify-items:center; align-items:end; padding:0 4px 22px; position:relative; z-index:1;
 }
-@media (min-width:760px){ .shelf-row{gap:12px 24px; padding:0 40px} }
+@media (min-width:760px){ .shelf-row{gap:12px 24px; padding:0 40px 24px} }
 
 /* ── 3D 입체 양장본 책 ── */
 .bkbtn{
@@ -1918,7 +1918,7 @@ body.modal-open{overflow:hidden}
 }
 
 /* ══════════════════════════════════════════════════════════════
-   책별 자격시험 5세트 — 허브 카드 · 책 보기 시험 버튼 · 실전 배지
+   책별 자격시험 7세트 — 허브 카드 · 책 보기 시험 버튼 · 실전 배지 · 자격검정시험 바로가기 칩
    ══════════════════════════════════════════════════════════════ */
 .ex-lv3{background:#FFE3DB; color:#9C2418}
 .bx-list{display:flex; flex-direction:column; gap:10px}
@@ -1946,6 +1946,34 @@ body.modal-open{overflow:hidden}
 .bx-quitline{margin:10px 2px 0; text-align:center}
 .bx-quit{min-height:44px; padding:0 14px; border:0; border-radius:999px; background:transparent; color:var(--quiet); font-size:12.5px; font-weight:800; cursor:pointer; text-decoration:underline}
 .bx-quit:active{transform:scale(.97)}
+
+/* ── 자격검정시험 바로가기 칩 · 책장 책-시험 이름 배지 ── */
+.exjump{
+  margin:10px 0 12px; padding:12px 12px 12px; border-radius:18px;
+  background:var(--card); border:1.5px solid var(--line); box-shadow:var(--shadow);
+}
+.exjump-h{display:flex; align-items:baseline; justify-content:space-between; gap:6px 8px; flex-wrap:wrap; margin:0 2px 9px}
+.exjump-h b{font-size:14.5px; font-weight:900; letter-spacing:-.01em; color:var(--ink)}
+.exjump-h span{font-size:11.5px; font-weight:700; color:var(--quiet)}
+.exjump-chips{display:flex; flex-wrap:wrap; gap:7px; min-width:0}
+.exj-chip{
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 13px;
+  border-radius:999px; border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+  font-family:inherit; font-size:13.5px; font-weight:900; letter-spacing:-.01em; line-height:1.2;
+  white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease-out;
+}
+.exj-chip:active{transform:scale(.97)}
+.exj-c2{background:#E1EEFF; color:#16408C; border-color:#B9D3FA}
+.exj-c1{background:#F8EED6; color:#6E4E0E; border-color:#E6CE96}
+.exj-cx{background:#FFE3DB; color:#9C2418; border-color:#F3B9AA}
+/* 책장: 책 한 권 + 그 책과 이어진 자격시험 이름 배지 */
+.shelf-cell{display:flex; flex-direction:column; align-items:center; gap:8px; width:100%; min-width:0}
+.shelf-cell .bkbtn{width:100%}
+.shelf-exams{display:flex; flex-wrap:wrap; justify-content:center; gap:5px; width:100%; min-width:0}
+.shelf-exams .exj-chip{min-height:40px; padding:0 10px; font-size:12px; font-weight:900}
+.shelf-exam-note{display:block; width:100%; text-align:center; font-size:10.5px; font-weight:800; color:var(--quiet); line-height:1.2}
+.feature-book .shelf-exams{margin-top:8px}
 
 /* 책 보기 화면 안의 '이 책 시험 도전하기' */
 .bv-exam{
@@ -2006,6 +2034,9 @@ body.modal-open{overflow:hidden}
   .feat-exam-tx span{color:var(--quiet)}
   .feat-exam-go{color:#FF8D7A}
   .bx-best.on{background:#123326; color:#8FE0BF}
+  .exj-c2{background:#1E3A66; color:#9CC2FF; border-color:#2F5596}
+  .exj-c1{background:rgba(232,198,122,.16); color:#E8C67A; border-color:#5D4C26}
+  .exj-cx{background:#4A1F16; color:#FFB4A6; border-color:#7A3A2C}
 }
 
 </style>
@@ -2074,10 +2105,12 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
       </section>
 
       <div id="shelfHome">
+        <!-- 자격검정시험 바로가기 — 7개 시험 이름 칩을 눌러 바로 시작 -->
+        <div id="exJumpShelf"></div>
         <div id="continueBar"></div>
 
-        <button type="button" class="exam-banner" id="examBanner" data-tab="exam" aria-label="책별 자격시험 5세트 115문항과 전체 종합 모의시험 30문항 도전하기">
-          <span class="exam-banner-tx"><b>📝 책별 자격시험 5세트 도전하기</b><span>2급 60점 · 1급·실전 70점 합격 · 책마다 다른 115문항 + 종합 모의시험 30문항</span></span>
+        <button type="button" class="exam-banner" id="examBanner" data-tab="exam" aria-label="책별 자격시험 7세트 155문항과 전체 종합 모의시험 30문항 도전하기">
+          <span class="exam-banner-tx"><b>📝 책별 자격시험 7세트 도전하기</b><span>2급 60점 · 1급·실전 70점 합격 · 책마다 다른 155문항 + 종합 모의시험 30문항</span></span>
           <span class="exam-banner-go" aria-hidden="true">›</span>
         </button>
 
@@ -2099,6 +2132,8 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
                   <span class="bkbtn-pages" aria-hidden="true"></span>
                 </span>
               </button>
+              <!-- 2주 속성편과 이어진 자격시험 이름 배지 -->
+              <div class="shelf-exams shelf-exams-solo" id="fastExamBadges"></div>
             </div>
             <div class="feature-txt">
               <span class="feat-tag">매니아 실전</span>
@@ -2109,8 +2144,8 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
             </div>
           </div>
           <div class="shelf-board" aria-hidden="true"></div>
-          <button type="button" class="feat-exam-bar" data-bookexam="fast14_master" aria-label="2주 속성편 실전 종합 시험 20문항 · 70점 합격">
-            <span class="feat-exam-tx"><b>📝 2주 속성편 실전 종합 (20문항 · 70점)</b><span>매니아 실전 · 다 풀면 바로 채점·해설</span></span>
+          <button type="button" class="feat-exam-bar" data-bookexam="fast14_master" aria-label="AI능력평가사 시험 20문항 · 70점 합격">
+            <span class="feat-exam-tx"><b>📝 AI능력평가사 (20문항 · 70점)</b><span>2주 속성편 14일 매니아 과정 · 다 풀면 바로 채점·해설</span></span>
             <span class="feat-exam-go" aria-hidden="true">›</span>
           </button>
         </section>
@@ -2438,8 +2473,16 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
   function renderBooks() {
     var a = $('#shelfRowA'), b2 = $('#shelfRowB');
     if (!a || !b2) return;
-    a.innerHTML = BOOKS.filter(function(b){ return b.book === 1 || b.book === 2; }).map(bookHTML).join('');
-    b2.innerHTML = BOOKS.filter(function(b){ return b.book === 3 || b.book === 4; }).map(bookHTML).join('');
+    function cell(b) {
+      return '<div class="shelf-cell">' + bookHTML(b) + shelfExamBadgesHTML(b.book) + '</div>';
+    }
+    a.innerHTML = BOOKS.filter(function(b){ return b.book === 1 || b.book === 2; }).map(cell).join('');
+    b2.innerHTML = BOOKS.filter(function(b){ return b.book === 3 || b.book === 4; }).map(cell).join('');
+    /* 서재 홈 맨 위 자격검정시험 바로가기 + 2주 속성편 책 아래 시험 배지 */
+    var qj = $('#exJumpShelf');
+    if (qj) qj.innerHTML = quickJumpHTML();
+    var fb = $('#fastExamBadges');
+    if (fb) fb.innerHTML = shelfExamButtonsHTML(5);
   }
 
   function lessonLabel(c) {
@@ -2463,7 +2506,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
       '<div class="sh-badges"><span class="chip">Day 01 ~ 14</span><span class="chip gold">매니아 실전</span></div>' +
       '<section class="sh-sec"><h3>곧 서가 입점</h3><p class="empty-small">2주 속성편은 지금 서가에 들이는 중이에요. 곧 이 자리에서 펼쳐 볼 수 있어요.</p></section>' +
       '<section class="sh-sec"><h3>이런 분을 위한 책이에요</h3><p class="empty-small">ChatGPT · Claude · Gemini를 매일 쓰고, 피클 · 어사이드 · 뮤즈 · 스카이다이브 AI 비서 4대장을 역할별로 나눠 쓰고 싶은 분</p></section>' +
-      '<section class="sh-sec"><h3>이 책 시험 도전하기</h3><button type="button" class="bv-ex" data-bookexam="fast14_master" style="--bx:#B4241C"><span class="bv-ex-lv">실전</span><span class="bv-ex-tx"><b>2주 속성편 실전 종합 (20문항 · 70점)</b><span>매니아 과정 · 권장 30분</span></span><span class="bv-ex-go" aria-hidden="true">›</span></button></section>');
+      '<section class="sh-sec"><h3>이 책 시험 도전하기</h3><button type="button" class="bv-ex" data-bookexam="fast14_master" style="--bx:#B4241C"><span class="bv-ex-lv">실전</span><span class="bv-ex-tx"><b>AI능력평가사 (20문항 · 70점)</b><span>2주 속성편 14일 매니아 과정 · 권장 30분</span></span><span class="bv-ex-go" aria-hidden="true">›</span></button></section>');
   }
 
   /* ── 방금 보던 곳 이어 보기 ── */
@@ -3356,12 +3399,12 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
     var bookSec = tracks.length
       ? '<div class="ex-head">' +
           '<span class="ex-kicker">DY에듀랩 AI 서재 자격시험</span>' +
-          '<h2 class="ex-title">책별 자격시험 5세트</h2>' +
+          '<h2 class="ex-title">책별 자격시험 7세트</h2>' +
           '<p class="ex-sub">등록 신청 예정 · 학습·시연용 자격시험 · ' + tracks.length + '세트 · ' + totalQ + '문항 · 4지선다</p>' +
         '</div>' +
         '<div class="ex-pass"><b>책마다 난이도와 합격 기준이 달라요</b><span>2급 60점 이상 · 1급과 실전 70점 이상 · 100점 환산</span></div>' +
         '<div class="bx-list">' + tracks.map(bookExamCardHTML).join('') + '</div>' +
-        '<p class="bx-note">책 보기 화면 안의 <b>📝 이 책 시험 도전하기</b> 버튼으로도 바로 들어갈 수 있어요. 트랙마다 최고 점수가 따로 저장됩니다.</p>'
+        '<p class="bx-note">위의 <b>자격검정시험 바로가기</b> 칩이나 책 보기 화면 안의 <b>📝 이 책 시험 도전하기</b> 버튼으로도 바로 들어갈 수 있어요. 트랙마다 최고 점수가 따로 저장됩니다.</p>'
       : '';
     var oldSec = all.length
       ? '<div class="bx-sec">' +
@@ -3377,6 +3420,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
       : '';
     $('#examRoot').innerHTML =
       '<div class="ex-wrap">' +
+        quickJumpHTML() +
         bookSec +
         oldSec +
         '<div class="ex-tips"><b>이렇게 풀어요</b>보기 ①~④ 중 하나를 누르면 답이 저장돼요. ‘이전’·‘다음’으로 오가도 고른 답은 그대로 남고, 마지막 문항에서 ‘채점하기’를 누르면 끝나요. 틀린 문제는 결과 화면에서 정답·쉬운 해설·출처로 다시 볼 수 있어요.</div>' +
@@ -3523,12 +3567,41 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
   }
 
 
-  /* ── 책별 자격시험 5세트 (data_exams_books.js) ──
+  /* ── 책별 자격시험 7세트 (data_exams_books.js) ──
      트랙마다 합격 기준이 다릅니다: 2급 60점, 1급·실전 70점.
      최고 점수는 localStorage['dyl.exam.best.' + 트랙 id]에 따로 저장 — 기존 dyl.exam.best 는 그대로 둡니다. */
   var BEX_KEY = 'dyl.exam.best.';
   var BEX = { trackId: null, screen: null, list: [], idx: 0, answers: [], filter: 'wrong', result: null, newBest: false };
-  var BOOK_EXAM_FOR = { 1: ['lv2_b12', 'lv1_b12'], 2: ['lv2_b12', 'lv1_b12'], 3: ['lv1_b3'], 4: ['lv1_b4'] };
+  var BOOK_EXAM_FOR = { 1: ['lv2_b12', 'lv1_b12'], 2: ['lv2_b12', 'lv1_b12'], 3: ['lv2_b3', 'lv1_b3'], 4: ['lv2_b4', 'lv1_b4'] };
+  /* 서재 홈 책장: 책 권(1~4권, 5=2주 속성편)과 이어진 자격시험 이름 배지 */
+  var SHELF_EXAM_FOR = { 1: ['lv2_b12', 'lv1_b12'], 2: ['lv2_b12', 'lv1_b12'], 3: ['lv2_b3', 'lv1_b3'], 4: ['lv2_b4', 'lv1_b4'], 5: ['fast14_master'] };
+  var SHELF_EXAM_NOTE = { 1: '1·2권 통합', 2: '1·2권 통합' };
+  var EXAM_CHIP_LABEL = { fast14_master: 'AI능력평가사' };
+
+  function examChipClass(t) { return t.lv === '2급' ? 'exj-c2' : (t.lv === '1급' ? 'exj-c1' : 'exj-cx'); }
+  function examChipHTML(t, label) {
+    return '<button type="button" class="exj-chip ' + examChipClass(t) + '" data-bookexam="' + esc(t.id) + '" aria-label="' + esc(t.name) + ' — ' + t.qs.length + '문항 · ' + t.pass + '점 합격 · 바로 시작">' + esc(label || t.name) + '</button>';
+  }
+  /* 자격검정시험 바로가기 — 7개 시험 이름을 그대로 보여 주고 누르면 그 시험으로 바로 들어가요 */
+  function quickJumpHTML() {
+    var tracks = bookExamTracks();
+    if (!tracks.length) return '';
+    return '<nav class="exjump" aria-label="자격검정시험 바로가기">' +
+      '<span class="exjump-h"><b>📝 자격검정시험 바로가기</b><span>이름을 누르면 그 시험이 바로 열려요 · ' + tracks.length + '개 시험</span></span>' +
+      '<div class="exjump-chips">' + tracks.map(function (t) { return examChipHTML(t, EXAM_CHIP_LABEL[t.id] || t.name); }).join('') + '</div>' +
+    '</nav>';
+  }
+  function shelfExamButtonsHTML(bno) {
+    var ids = SHELF_EXAM_FOR[bno] || [];
+    var tracks = bookExamTracks().filter(function (t) { return ids.indexOf(t.id) >= 0; });
+    return tracks.map(function (t) { return examChipHTML(t, t.name); }).join('');
+  }
+  function shelfExamBadgesHTML(bno) {
+    var btns = shelfExamButtonsHTML(bno);
+    if (!btns) return '';
+    return '<div class="shelf-exams">' + btns + '</div>' +
+      (SHELF_EXAM_NOTE[bno] ? '<span class="shelf-exam-note">' + SHELF_EXAM_NOTE[bno] + '</span>' : '');
+  }
 
   function bookExamTracks() {
     var src = window.DYL_BOOK_EXAMS;
