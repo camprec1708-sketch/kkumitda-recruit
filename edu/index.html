@@ -1917,6 +1917,97 @@ body.modal-open{overflow:hidden}
   .ex-badge.fail{background:#6A1F2B; color:#FFE1DC}
 }
 
+/* ══════════════════════════════════════════════════════════════
+   책별 자격시험 5세트 — 허브 카드 · 책 보기 시험 버튼 · 실전 배지
+   ══════════════════════════════════════════════════════════════ */
+.ex-lv3{background:#FFE3DB; color:#9C2418}
+.bx-list{display:flex; flex-direction:column; gap:10px}
+.bx-card{
+  display:flex; align-items:flex-start; gap:11px; width:100%;
+  padding:13px 14px; border-radius:18px; border:1.5px solid var(--line);
+  background:var(--card); color:var(--ink); text-align:left; cursor:pointer;
+  box-shadow:var(--shadow); transition:transform .12s ease-out;
+}
+.bx-card:active{transform:scale(.985)}
+.bx-lv{flex:0 0 auto; min-height:26px; margin-top:1px; padding:0 10px; font-size:12px}
+.bx-tx{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+.bx-name{display:block; font-size:16.5px; font-weight:900; letter-spacing:-.01em; line-height:1.3; color:var(--ink)}
+.bx-meta{display:block; font-size:12.5px; font-weight:800; color:var(--bx, #1B56C4); line-height:1.45}
+.bx-desc{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:12.5px; font-weight:600; color:var(--quiet); line-height:1.5}
+.bx-best{display:inline-flex; align-self:flex-start; margin-top:5px; padding:2px 9px; border-radius:999px; background:var(--fill); color:var(--quiet); font-size:11.5px; font-weight:800}
+.bx-best.on{background:var(--ok-soft); color:var(--ok)}
+.bx-go{flex:0 0 auto; align-self:center; display:inline-flex; align-items:center; justify-content:center; min-width:54px; height:36px; padding:0 12px; border-radius:999px; background:var(--bx, #1B56C4); color:#FFFFFF; font-size:13px; font-weight:900; white-space:nowrap}
+.bx-sec{margin-top:22px; padding-top:18px; border-top:1px dashed var(--line)}
+.bx-sec-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:0 2px 8px}
+.bx-sec-h b{font-size:16.5px; font-weight:900; letter-spacing:-.01em; color:var(--ink)}
+.bx-sec-h span{font-size:12px; font-weight:700; color:var(--quiet)}
+.bx-note{margin:10px 2px 0; font-size:12px; font-weight:700; color:var(--quiet); line-height:1.6}
+.bx-hintline{margin:12px 2px 0; text-align:center; font-size:12px; font-weight:700; color:var(--faint)}
+.bx-quitline{margin:10px 2px 0; text-align:center}
+.bx-quit{min-height:44px; padding:0 14px; border:0; border-radius:999px; background:transparent; color:var(--quiet); font-size:12.5px; font-weight:800; cursor:pointer; text-decoration:underline}
+.bx-quit:active{transform:scale(.97)}
+
+/* 책 보기 화면 안의 '이 책 시험 도전하기' */
+.bv-exam{
+  margin:12px 0 4px; padding:14px 14px 12px; border-radius:18px;
+  background:linear-gradient(180deg, var(--gold-soft), var(--card));
+  border:1.5px solid var(--line); box-shadow:var(--shadow);
+}
+.bv-exam-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:0 2px 10px}
+.bv-exam-t{font-size:15px; font-weight:900; letter-spacing:-.01em; color:var(--ink)}
+.bv-exam-s{font-size:11.5px; font-weight:700; color:var(--quiet)}
+.bv-ex-list{display:flex; flex-direction:column; gap:8px}
+.bv-ex{
+  display:flex; align-items:center; gap:10px; width:100%; min-height:60px;
+  padding:10px 12px; border-radius:14px; border:1.5px solid var(--line);
+  background:var(--card); color:var(--ink); text-align:left; cursor:pointer;
+  transition:transform .12s ease-out;
+}
+.bv-ex:active{transform:scale(.985)}
+.bv-ex-lv{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:40px; height:30px; padding:0 9px; border-radius:999px; background:var(--bx, #1B56C4); color:#FFFFFF; font-size:12px; font-weight:900; white-space:nowrap}
+.bv-ex-tx{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+.bv-ex-tx b{font-size:15px; font-weight:900; letter-spacing:-.01em; line-height:1.32; color:var(--ink)}
+.bv-ex-tx span{font-size:12px; font-weight:700; color:var(--quiet); line-height:1.4}
+.bv-ex-best{flex:0 0 auto; font-size:11.5px; font-weight:800; color:var(--faint); white-space:nowrap}
+.bv-ex-best.on{color:var(--ok)}
+.bv-ex-go{flex:0 0 auto; font-size:20px; font-weight:800; color:var(--bx, #1B56C4); line-height:1}
+
+/* 2주 속성편 매대 아래의 시험 버튼 */
+.feat-exam-bar{
+  display:flex; align-items:center; gap:10px; width:100%; min-height:58px; margin-top:14px;
+  padding:10px 14px; border-radius:16px; border:1.5px solid #C22A20;
+  background:#FFFFFF; color:#1C1814; text-align:left; cursor:pointer; font-family:inherit;
+  box-shadow:0 2px 12px rgb(16 27 51 / .06); transition:transform .12s ease-out;
+}
+.feat-exam-bar:active{transform:scale(.985)}
+.feat-exam-tx{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+.feat-exam-tx b{font-size:14.5px; font-weight:900; letter-spacing:-.01em; color:#9C2418; line-height:1.35}
+.feat-exam-tx span{font-size:12px; font-weight:700; color:#7A6657; line-height:1.45}
+.feat-exam-go{flex:0 0 auto; font-size:22px; font-weight:800; color:#C22A20; line-height:1}
+
+/* 2주 속성편 리더 안의 시험 버튼 */
+.rd-examcta{margin:12px 0 2px}
+.rd-exambtn{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:54px;
+  padding:10px 14px; border-radius:14px; border:1.5px solid var(--bc);
+  background:var(--card); color:var(--ink); text-align:left; cursor:pointer; font-family:inherit;
+  transition:transform .12s ease-out;
+}
+.rd-exambtn:active{transform:scale(.985)}
+.rd-exambtn b{display:block; font-size:15px; font-weight:900; line-height:1.35; color:var(--ink)}
+.rd-exambtn span span{display:block; margin-top:2px; font-size:12px; font-weight:700; color:var(--quiet)}
+.rd-exambtn i{flex:0 0 auto; font-style:normal; font-size:20px; font-weight:800; color:var(--bc); line-height:1}
+
+@media (prefers-color-scheme: dark){
+  .ex-lv3{background:#4A1F16; color:#FFB4A6}
+  .bv-exam{background:linear-gradient(180deg, rgba(232,198,122,.12), var(--card))}
+  .feat-exam-bar{background:var(--card); border-color:#FF8D7A}
+  .feat-exam-tx b{color:#FFB4A6}
+  .feat-exam-tx span{color:var(--quiet)}
+  .feat-exam-go{color:#FF8D7A}
+  .bx-best.on{background:#123326; color:#8FE0BF}
+}
+
 </style>
 <style id="kkumitda-brand-line">
 /* 꿈잇다 최강본부 상단 녹색 라인과 이어지는 얇은 브랜드 선 */
@@ -1985,8 +2076,8 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
       <div id="shelfHome">
         <div id="continueBar"></div>
 
-        <button type="button" class="exam-banner" id="examBanner" data-tab="exam" aria-label="모의시험 30문항 도전하기 — AI활용지도자 1·2급">
-          <span class="exam-banner-tx"><b>📝 모의시험 30문항 도전하기</b><span>4지선다 · 60점 이상 합격 · 다 풀면 바로 채점과 쉬운 해설</span></span>
+        <button type="button" class="exam-banner" id="examBanner" data-tab="exam" aria-label="책별 자격시험 5세트 115문항과 전체 종합 모의시험 30문항 도전하기">
+          <span class="exam-banner-tx"><b>📝 책별 자격시험 5세트 도전하기</b><span>2급 60점 · 1급·실전 70점 합격 · 책마다 다른 115문항 + 종합 모의시험 30문항</span></span>
           <span class="exam-banner-go" aria-hidden="true">›</span>
         </button>
 
@@ -2018,6 +2109,10 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
             </div>
           </div>
           <div class="shelf-board" aria-hidden="true"></div>
+          <button type="button" class="feat-exam-bar" data-bookexam="fast14_master" aria-label="2주 속성편 실전 종합 시험 20문항 · 70점 합격">
+            <span class="feat-exam-tx"><b>📝 2주 속성편 실전 종합 (20문항 · 70점)</b><span>매니아 실전 · 다 풀면 바로 채점·해설</span></span>
+            <span class="feat-exam-go" aria-hidden="true">›</span>
+          </button>
         </section>
 
         <section class="shelf-sec" aria-label="AI 입문 · 업무 비서 서가">
@@ -2208,6 +2303,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
 <script src="data_b3.js"></script>
 <script src="data_b4.js"></script>
 <script src="data_exam30.js"></script>
+<script src="data_exams_books.js"></script>
 <script>
 /* 2주 속성편 데이터(data_fast14.js)는 따로 만들어지는 파일이라, 있을 때만 조용히 불러온다. */
 (function () {
@@ -2366,7 +2462,8 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
       '<p class="sh-one">GPT · Claude · Gemini와 주거니 받거니 — 매니아 실전 압축</p>' +
       '<div class="sh-badges"><span class="chip">Day 01 ~ 14</span><span class="chip gold">매니아 실전</span></div>' +
       '<section class="sh-sec"><h3>곧 서가 입점</h3><p class="empty-small">2주 속성편은 지금 서가에 들이는 중이에요. 곧 이 자리에서 펼쳐 볼 수 있어요.</p></section>' +
-      '<section class="sh-sec"><h3>이런 분을 위한 책이에요</h3><p class="empty-small">ChatGPT · Claude · Gemini를 매일 쓰고, 피클 · 어사이드 · 뮤즈 · 스카이다이브 AI 비서 4대장을 역할별로 나눠 쓰고 싶은 분</p></section>');
+      '<section class="sh-sec"><h3>이런 분을 위한 책이에요</h3><p class="empty-small">ChatGPT · Claude · Gemini를 매일 쓰고, 피클 · 어사이드 · 뮤즈 · 스카이다이브 AI 비서 4대장을 역할별로 나눠 쓰고 싶은 분</p></section>' +
+      '<section class="sh-sec"><h3>이 책 시험 도전하기</h3><button type="button" class="bv-ex" data-bookexam="fast14_master" style="--bx:#B4241C"><span class="bv-ex-lv">실전</span><span class="bv-ex-tx"><b>2주 속성편 실전 종합 (20문항 · 70점)</b><span>매니아 과정 · 권장 30분</span></span><span class="bv-ex-go" aria-hidden="true">›</span></button></section>');
   }
 
   /* ── 방금 보던 곳 이어 보기 ── */
@@ -2519,6 +2616,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
         '<p class="bv-sub2">' + esc(b.sub) + '</p>' +
         '<div class="bv-prog"><span class="bc-bar"><i style="width:' + pct + '%"></i></span><span class="bv-prog-n"><b>' + dn + '</b> / ' + b.chapters.length + '</span></div>' +
       '</div>' +
+      bookExamBlockHTML(b.book) +
       '<div class="lesson-list">';
     var lastPart = '';
     b.chapters.forEach(function(c){
@@ -2891,6 +2989,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
           return '<button type="button" class="toc-item jump" data-jump="' + pi + '" data-jid="' + id + '">' + esc(t[0]) + '<b>' + t[1] + '쪽 ›</b></button>';
         }).join('') + '</div></section>';
     }
+    if (c.f14) html += f14ExamCTAHTML();
     html += '<div class="rd-sumbar"><button type="button" class="rd-sum" data-sum="' + id + '">📋 요약 카드 보기</button></div>';
     if (pages.length) {
       html += '<div class="rd-pgchips" aria-label="쪽 바로가기">' +
@@ -3228,8 +3327,12 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
   function examScore(correct, total) { return total ? Math.round(correct / total * 100) : 0; }
 
   function renderExamTab() {
+    /* 책별 자격시험을 푸는 중이면 그 화면을 그대로 보여 줍니다. */
+    if (BEX.trackId && BEX.screen === 'quiz' && BEX.list.length) { renderBookQuiz(); return; }
+    if (BEX.trackId && BEX.screen === 'result' && BEX.list.length && BEX.result) { renderBookResult(); return; }
     if (!EXAM.best) EXAM.best = examReadBest();
-    if (!examAll().length) {
+    var hasTracks = bookExamTracks().length > 0;
+    if (!examAll().length && !hasTracks) {
       var r0 = $('#examRoot');
       if (r0) r0.innerHTML = '<div class="ex-wrap"><p class="ex-loading">모의시험 문항을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p></div>';
       return;
@@ -3247,25 +3350,41 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
     var bestHTML = b
       ? '<div class="ex-best"><span class="ex-best-k">최근 최고 점수</span><b>' + b.score + '점</b><span>' + esc(examModeLabel(b.mode)) + ' · ' + b.correct + ' / ' + b.total + ' 맞음' + (b.at ? ' · ' + esc(b.at) : '') + '</span></div>'
       : '<div class="ex-best ex-best-off"><span class="ex-best-k">최근 최고 점수</span><b>아직 없음</b><span>첫 도전을 기다려요</span></div>';
+    var tracks = bookExamTracks();
+    var totalQ = 0;
+    tracks.forEach(function (t) { totalQ += t.qs.length; });
+    var bookSec = tracks.length
+      ? '<div class="ex-head">' +
+          '<span class="ex-kicker">DY에듀랩 AI 서재 자격시험</span>' +
+          '<h2 class="ex-title">책별 자격시험 5세트</h2>' +
+          '<p class="ex-sub">등록 신청 예정 · 학습·시연용 자격시험 · ' + tracks.length + '세트 · ' + totalQ + '문항 · 4지선다</p>' +
+        '</div>' +
+        '<div class="ex-pass"><b>책마다 난이도와 합격 기준이 달라요</b><span>2급 60점 이상 · 1급과 실전 70점 이상 · 100점 환산</span></div>' +
+        '<div class="bx-list">' + tracks.map(bookExamCardHTML).join('') + '</div>' +
+        '<p class="bx-note">책 보기 화면 안의 <b>📝 이 책 시험 도전하기</b> 버튼으로도 바로 들어갈 수 있어요. 트랙마다 최고 점수가 따로 저장됩니다.</p>'
+      : '';
+    var oldSec = all.length
+      ? '<div class="bx-sec">' +
+          '<div class="bx-sec-h"><b>📚 전체 종합 모의시험 30문항</b><span>1~4권 + 2주 속성편 한 번에</span></div>' +
+          bestHTML +
+          '<div class="ex-pass"><b>합격 기준 60점 이상</b><span>맞은 수 ÷ 푼 문항 수 × 100 · 100점 환산</span></div>' +
+          '<div class="ex-modes">' +
+            '<button type="button" class="ex-mode ex-mode-all" data-exmode="all"><span class="ex-mode-tx"><b>30문항 전체</b><span>1~4권 + 2주 속성편 한 번에 (' + all.length + '문항)</span></span><span class="ex-mode-go">시작</span></button>' +
+            '<button type="button" class="ex-mode" data-exmode="lv2"><span class="ex-mode-tx"><b>2급(18)</b><span>2급 기본 ' + n2 + '문항 — 기초·질문법·업무 비서</span></span><span class="ex-mode-go">시작</span></button>' +
+            '<button type="button" class="ex-mode" data-exmode="lv1"><span class="ex-mode-tx"><b>1급(12)</b><span>1급 심화·지도 ' + n1 + '문항 — 검수·응용·2주 속성편</span></span><span class="ex-mode-go">시작</span></button>' +
+          '</div>' +
+        '</div>'
+      : '';
     $('#examRoot').innerHTML =
       '<div class="ex-wrap">' +
-        '<div class="ex-head">' +
-          '<span class="ex-kicker">DY에듀랩 AI활용지도자 1·2급</span>' +
-          '<h2 class="ex-title">실전 모의시험</h2>' +
-          '<p class="ex-sub">' + all.length + '문항 · 4지선다 · 다 풀고 나면 바로 채점과 쉬운 해설</p>' +
-        '</div>' +
-        bestHTML +
-        '<div class="ex-pass"><b>합격 기준 60점 이상</b><span>맞은 수 ÷ 푼 문항 수 × 100 · 100점 환산</span></div>' +
-        '<div class="ex-modes">' +
-          '<button type="button" class="ex-mode ex-mode-all" data-exmode="all"><span class="ex-mode-tx"><b>30문항 전체</b><span>1~4권 + 2주 속성편 한 번에 (' + all.length + '문항)</span></span><span class="ex-mode-go">시작</span></button>' +
-          '<button type="button" class="ex-mode" data-exmode="lv2"><span class="ex-mode-tx"><b>2급(18)</b><span>2급 기본 ' + n2 + '문항 — 기초·질문법·업무 비서</span></span><span class="ex-mode-go">시작</span></button>' +
-          '<button type="button" class="ex-mode" data-exmode="lv1"><span class="ex-mode-tx"><b>1급(12)</b><span>1급 심화·지도 ' + n1 + '문항 — 검수·응용·2주 속성편</span></span><span class="ex-mode-go">시작</span></button>' +
-        '</div>' +
+        bookSec +
+        oldSec +
         '<div class="ex-tips"><b>이렇게 풀어요</b>보기 ①~④ 중 하나를 누르면 답이 저장돼요. ‘이전’·‘다음’으로 오가도 고른 답은 그대로 남고, 마지막 문항에서 ‘채점하기’를 누르면 끝나요. 틀린 문제는 결과 화면에서 정답·쉬운 해설·출처로 다시 볼 수 있어요.</div>' +
       '</div>';
   }
 
   function startExam(mode) {
+    BEX.trackId = null; BEX.screen = null; BEX.list = []; BEX.result = null;
     var list = examByMode(mode);
     if (!list.length) { toast('모의시험 문항을 찾지 못했어요'); return; }
     EXAM.mode = mode; EXAM.list = list; EXAM.idx = 0; EXAM.answers = [];
@@ -3403,6 +3522,244 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
       '</div>';
   }
 
+
+  /* ── 책별 자격시험 5세트 (data_exams_books.js) ──
+     트랙마다 합격 기준이 다릅니다: 2급 60점, 1급·실전 70점.
+     최고 점수는 localStorage['dyl.exam.best.' + 트랙 id]에 따로 저장 — 기존 dyl.exam.best 는 그대로 둡니다. */
+  var BEX_KEY = 'dyl.exam.best.';
+  var BEX = { trackId: null, screen: null, list: [], idx: 0, answers: [], filter: 'wrong', result: null, newBest: false };
+  var BOOK_EXAM_FOR = { 1: ['lv2_b12', 'lv1_b12'], 2: ['lv2_b12', 'lv1_b12'], 3: ['lv1_b3'], 4: ['lv1_b4'] };
+
+  function bookExamTracks() {
+    var src = window.DYL_BOOK_EXAMS;
+    if (!Array.isArray(src)) return [];
+    return src.filter(function (t) {
+      return t && t.id && t.name && Array.isArray(t.qs) && t.qs.length &&
+        t.qs.every(function (q) { return q && q.q && q.opts && q.opts.length === 4 && typeof q.ans === 'number'; });
+    });
+  }
+  function bookExamFind(id) {
+    var list = bookExamTracks();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function bookExamBest(id) {
+    try {
+      var j = JSON.parse(localStorage.getItem(BEX_KEY + id) || 'null');
+      if (j && typeof j.score === 'number') return j;
+    } catch (e) {}
+    return null;
+  }
+  function bookExamLvClass(t) { return t.lv === '2급' ? 'ex-lv2' : (t.lv === '1급' ? 'ex-lv1' : 'ex-lv3'); }
+
+  function bookExamCardHTML(t) {
+    var b = bookExamBest(t.id);
+    var bestTx = b ? ('내 최고 ' + b.score + '점 · ' + (b.pass ? '합격' : '불합격') + (b.at ? ' · ' + esc(b.at) : '')) : '아직 응시 전';
+    return '<button type="button" class="bx-card" data-bookexam="' + esc(t.id) + '" style="--bx:' + esc(t.color) + '" aria-label="' + esc(t.name) + ' — ' + t.qs.length + '문항 · ' + t.pass + '점 합격 · 시작">' +
+      '<span class="ex-lv ' + bookExamLvClass(t) + ' bx-lv">' + esc(t.lv) + '</span>' +
+      '<span class="bx-tx">' +
+        '<b class="bx-name">' + esc(t.name) + '</b>' +
+        '<span class="bx-meta">' + esc(t.sub) + ' · ' + t.qs.length + '문항 · ' + t.pass + '점 합격 · 권장 ' + t.minutes + '분</span>' +
+        '<span class="bx-desc">' + esc(t.desc) + '</span>' +
+        '<span class="bx-best' + (b ? ' on' : '') + '">' + bestTx + '</span>' +
+      '</span>' +
+      '<span class="bx-go" aria-hidden="true">시작 ›</span>' +
+    '</button>';
+  }
+
+  function bookExamBlockHTML(bno) {
+    var ids = BOOK_EXAM_FOR[bno] || [];
+    var tracks = bookExamTracks().filter(function (t) { return ids.indexOf(t.id) >= 0; });
+    if (!tracks.length) return '';
+    return '<section class="bv-exam" aria-label="이 책 자격시험">' +
+      '<div class="bv-exam-h"><span class="bv-exam-t">📝 이 책 시험 도전하기</span><span class="bv-exam-s">4지선다 · 다 풀면 바로 채점·해설</span></div>' +
+      '<div class="bv-ex-list">' +
+        tracks.map(function (t) {
+          var b = bookExamBest(t.id);
+          return '<button type="button" class="bv-ex" data-bookexam="' + esc(t.id) + '" style="--bx:' + esc(t.color) + '" aria-label="' + esc(t.name) + ' — ' + t.qs.length + '문항 · ' + t.pass + '점 합격">' +
+            '<span class="bv-ex-lv">' + esc(t.lv) + '</span>' +
+            '<span class="bv-ex-tx"><b>' + esc(t.name) + ' (' + t.qs.length + '문항 · ' + t.pass + '점)</b><span>' + esc(t.sub) + ' · 권장 ' + t.minutes + '분</span></span>' +
+            '<span class="bv-ex-best' + (b ? ' on' : '') + '">' + (b ? ('최고 ' + b.score + '점') : '') + '</span>' +
+            '<span class="bv-ex-go" aria-hidden="true">›</span>' +
+          '</button>';
+        }).join('') +
+      '</div>' +
+    '</section>';
+  }
+
+  function f14ExamCTAHTML() {
+    var t = bookExamFind('fast14_master');
+    if (!t) return '';
+    var b = bookExamBest(t.id);
+    return '<div class="rd-examcta"><button type="button" class="rd-exambtn" data-bookexam="' + esc(t.id) + '">' +
+      '<span><b>📝 ' + esc(t.name) + ' (' + t.qs.length + '문항 · ' + t.pass + '점)</b><span>' + (b ? ('내 최고 ' + b.score + '점 · ') : '') + '권장 ' + t.minutes + '분 · 다 풀면 바로 채점·해설</span></span>' +
+      '<i aria-hidden="true">›</i>' +
+    '</button></div>';
+  }
+
+  function openBookExam(id) {
+    var t = bookExamFind(id);
+    if (!t) { toast('시험을 찾지 못했어요'); return; }
+    if (!$('#sheetLayer').hidden) hideSheet();
+    if (state.reader) closeReader();
+    switchTab('exam');
+    startBookExam(id);
+  }
+
+  function startBookExam(id) {
+    var t = bookExamFind(id);
+    if (!t) { toast('시험을 찾지 못했어요'); return; }
+    BEX.trackId = t.id; BEX.list = t.qs.slice(); BEX.idx = 0; BEX.answers = [];
+    for (var i = 0; i < BEX.list.length; i++) BEX.answers.push(null);
+    BEX.result = null; BEX.newBest = false; BEX.filter = 'wrong'; BEX.screen = 'quiz';
+    renderBookQuiz();
+    window.scrollTo(0, 0);
+  }
+
+  function renderBookQuiz() {
+    var t = bookExamFind(BEX.trackId);
+    if (!t) return;
+    var list = BEX.list, i = BEX.idx, q = list[i], n = list.length;
+    var picked = BEX.answers[i];
+    var left = 0;
+    for (var k = 0; k < n; k++) if (BEX.answers[k] == null) left++;
+    var opts = q.opts.map(function (o, oi) {
+      var on = picked === oi;
+      return '<button type="button" class="ex-opt' + (on ? ' on' : '') + '" data-bexopt="' + oi + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '"><span class="ex-num" aria-hidden="true">' + EXAM_CIRC[oi] + '</span><span class="ex-otx">' + esc(o) + '</span></button>';
+    }).join('');
+    var last = i === n - 1;
+    $('#examRoot').innerHTML =
+      '<div class="ex-wrap ex-quiz">' +
+        '<div class="ex-top"><span class="ex-mode-tag">' + esc(t.name) + '</span><span class="ex-prog-n" aria-live="polite"><b>' + (i + 1) + '</b> / ' + n + '</span></div>' +
+        '<div class="ex-bar" role="progressbar" aria-label="풀이 진행" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (i + 1) + '"><i style="width:' + ((i + 1) / n * 100).toFixed(1) + '%"></i></div>' +
+        '<div class="ex-qcard">' +
+          '<div class="ex-qmeta"><span class="ex-lv ' + bookExamLvClass(t) + '">' + esc(t.lv) + '</span><span class="ex-src">' + esc(q.src) + (q.sect ? ' · ' + esc(q.sect) : '') + '</span></div>' +
+          '<h2 class="ex-q" id="exQ">' + esc(q.q) + '</h2>' +
+          '<div class="ex-opts" role="radiogroup" aria-labelledby="exQ">' + opts + '</div>' +
+          (last && left > 0 ? '<p class="ex-warn">안 고른 문제 ' + left + '개는 틀린 것으로 계산해요.</p>' : '') +
+        '</div>' +
+        '<div class="ex-nav">' +
+          '<button type="button" class="ex-btn ex-btn-soft" data-bexnav="prev"' + (i === 0 ? ' disabled' : '') + '>이전</button>' +
+          (last
+            ? '<button type="button" class="ex-btn ex-btn-main" data-bexgrade="1">채점하기</button>'
+            : '<button type="button" class="ex-btn ex-btn-main" data-bexnav="next">다음</button>') +
+        '</div>' +
+        '<p class="bx-hintline">' + esc(t.name) + ' · 합격 기준 ' + t.pass + '점 이상 · ' + n + '문항 · 권장 ' + t.minutes + '분</p>' +
+        '<p class="bx-quitline"><button type="button" class="bx-quit" data-bexhub="1">그만두고 다른 시험 고르기</button></p>' +
+      '</div>';
+  }
+
+  function pickBookOpt(oi) {
+    if (BEX.screen !== 'quiz') return;
+    BEX.answers[BEX.idx] = oi;
+    $$('.ex-opt').forEach(function (b) {
+      var on = Number(b.getAttribute('data-bexopt')) === oi;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (BEX.idx === BEX.list.length - 1) {
+      var left = 0;
+      for (var k = 0; k < BEX.list.length; k++) if (BEX.answers[k] == null) left++;
+      var card = $('.ex-qcard'), w = $('.ex-warn');
+      if (w && w.parentNode) w.parentNode.removeChild(w);
+      if (left > 0 && card) card.insertAdjacentHTML('beforeend', '<p class="ex-warn">안 고른 문제 ' + left + '개는 틀린 것으로 계산해요.</p>');
+    }
+  }
+
+  function moveBook(dir) {
+    if (BEX.screen !== 'quiz') return;
+    var n = BEX.list.length;
+    var ni = BEX.idx + (dir === 'prev' ? -1 : 1);
+    if (ni < 0) ni = 0;
+    if (ni > n - 1) ni = n - 1;
+    if (ni === BEX.idx) return;
+    BEX.idx = ni;
+    renderBookQuiz();
+    window.scrollTo(0, 0);
+  }
+
+  function gradeBookExam() {
+    if (BEX.screen !== 'quiz') return;
+    var t = bookExamFind(BEX.trackId);
+    if (!t) return;
+    var list = BEX.list, n = list.length, correct = 0, wrong = [];
+    for (var i = 0; i < n; i++) {
+      if (BEX.answers[i] === list[i].ans) correct++; else wrong.push(i);
+    }
+    var score = examScore(correct, n);
+    var pass = score >= t.pass;
+    BEX.result = { score: score, correct: correct, total: n, wrong: wrong, pass: pass };
+    var prev = bookExamBest(t.id);
+    BEX.newBest = false;
+    if (!prev || score > prev.score) {
+      var rec = { score: score, correct: correct, total: n, pass: pass, at: examToday() };
+      try { localStorage.setItem(BEX_KEY + t.id, JSON.stringify(rec)); } catch (e) {}
+      BEX.newBest = true;
+    }
+    BEX.filter = wrong.length ? 'wrong' : 'all';
+    BEX.screen = 'result';
+    renderBookResult();
+    window.scrollTo(0, 0);
+  }
+
+  function bookReviewItem(q, i, t) {
+    var mine = BEX.answers[i];
+    var ok = mine === q.ans;
+    var myTxt = (mine == null) ? '안 골랐어요' : (EXAM_CIRC[mine] + ' ' + esc(q.opts[mine]));
+    var srcLine = esc(q.src) + (q.sect ? ' — ' + esc(q.sect) : '');
+    return '<article class="ex-rv">' +
+      '<div class="ex-rv-top"><span class="ex-rv-no">' + pad2(q.id) + '</span>' +
+        '<span class="ex-lv ' + bookExamLvClass(t) + '">' + esc(t.lv) + '</span>' +
+        '<span class="ex-src">' + srcLine + '</span>' +
+        '<span class="ex-mark ' + (ok ? 'good' : 'bad') + '">' + (ok ? '맞음' : '틀림') + '</span></div>' +
+      '<h3 class="ex-rv-q">' + esc(q.q) + '</h3>' +
+      '<div class="ex-ans ' + (ok ? 'mine-good' : 'mine-bad') + '"><b>내 답</b><span>' + myTxt + '</span></div>' +
+      '<div class="ex-ans right"><b>정답</b><span>' + EXAM_CIRC[q.ans] + ' ' + esc(q.opts[q.ans]) + '</span></div>' +
+      '<p class="ex-exp"><span>쉬운 해설</span>' + esc(q.exp) + '</p>' +
+      '<p class="ex-srcline">출처 · ' + srcLine + '</p>' +
+    '</article>';
+  }
+
+  function renderBookResult() {
+    var t = bookExamFind(BEX.trackId), r = BEX.result;
+    if (!t || !r) return;
+    var list = BEX.list, n = list.length;
+    var wrongN = r.wrong.length;
+    var idxs = [];
+    for (var i = 0; i < n; i++) if (BEX.filter === 'all' || BEX.answers[i] !== list[i].ans) idxs.push(i);
+    var items = idxs.map(function (i) { return bookReviewItem(list[i], i, t); }).join('');
+    var reviewHTML = items || '<div class="ex-rv-empty">틀린 문제가 없어요. 전부 맞혔어요! 🎉</div>';
+    var best = bookExamBest(t.id);
+    $('#examRoot').innerHTML =
+      '<div class="ex-wrap ex-result">' +
+        '<div class="ex-sccard">' +
+          '<span class="ex-kicker">채점 결과 · ' + esc(t.name) + '</span>' +
+          '<div class="ex-score"><b>' + r.score + '</b><small>점</small></div>' +
+          '<div class="ex-badge ' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? '합격' : '불합격') + '</div>' +
+          '<p class="ex-count">' + r.correct + ' / ' + r.total + ' 맞음 · 틀린 문제 ' + wrongN + '개</p>' +
+          '<p class="ex-passline">' + esc(t.name) + ' 합격 기준 ' + t.pass + '점 이상 · 100점 환산</p>' +
+          (BEX.newBest ? '<p class="ex-newbest">🎉 새 최고 점수!</p>' : (best ? '<p class="ex-newbest">최고 점수 ' + best.score + '점</p>' : '')) +
+        '</div>' +
+        '<div class="ex-actions">' +
+          '<button type="button" class="ex-btn ex-btn-main" data-bexagain="1">다시 풀기</button>' +
+          '<button type="button" class="ex-btn ex-btn-soft" data-bexhub="1">다른 시험 고르기</button>' +
+        '</div>' +
+        '<div class="ex-toggle" role="tablist" aria-label="해설 보기 범위">' +
+          '<button type="button" role="tab" class="ex-tg' + (BEX.filter === 'wrong' ? ' active' : '') + '" aria-selected="' + (BEX.filter === 'wrong') + '" data-bexfilter="wrong">틀린 문제만 보기 (' + wrongN + ')</button>' +
+          '<button type="button" role="tab" class="ex-tg' + (BEX.filter === 'all' ? ' active' : '') + '" aria-selected="' + (BEX.filter === 'all') + '" data-bexfilter="all">전체 해설 보기</button>' +
+        '</div>' +
+        '<div class="ex-review">' + reviewHTML + '</div>' +
+        '<button type="button" class="ex-btn ex-btn-main ex-again-big" data-bexagain="1" style="display:flex;width:100%">다시 풀기</button>' +
+      '</div>';
+  }
+
+  function goBookExamHub() {
+    BEX.trackId = null; BEX.screen = null; BEX.list = []; BEX.result = null; BEX.idx = 0; BEX.answers = [];
+    EXAM.screen = 'start';
+    renderExamTab();
+    window.scrollTo(0, 0);
+  }
+
   /* ── 탭 ── */
   function switchTab(tab) {
     state.tab = tab;
@@ -3473,6 +3830,17 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
     if (t.closest('[data-exgrade]')) { gradeExam(); return; }
     if (t.closest('[data-exagain]')) { startExam(EXAM.mode); return; }
     if (t.closest('[data-exstart]')) { EXAM.screen = 'start'; EXAM.result = null; renderExamStart(); window.scrollTo(0, 0); return; }
+    var bxOpen = t.closest('[data-bookexam]');
+    if (bxOpen) { openBookExam(bxOpen.getAttribute('data-bookexam')); return; }
+    var bxOpt = t.closest('[data-bexopt]');
+    if (bxOpt) { pickBookOpt(Number(bxOpt.getAttribute('data-bexopt'))); return; }
+    var bxNav = t.closest('[data-bexnav]');
+    if (bxNav) { moveBook(bxNav.getAttribute('data-bexnav')); return; }
+    if (t.closest('[data-bexgrade]')) { gradeBookExam(); return; }
+    if (t.closest('[data-bexagain]')) { startBookExam(BEX.trackId); return; }
+    if (t.closest('[data-bexhub]')) { goBookExamHub(); return; }
+    var bxFilter = t.closest('[data-bexfilter]');
+    if (bxFilter) { BEX.filter = bxFilter.getAttribute('data-bexfilter'); var bxY = window.pageYOffset || 0; renderBookResult(); window.scrollTo(0, bxY); return; }
     var exFilterBtn = t.closest('[data-exfilter]');
     if (exFilterBtn) { EXAM.filter = exFilterBtn.getAttribute('data-exfilter'); var exY = window.pageYOffset || 0; renderExamResult(); window.scrollTo(0, exY); return; }
     if (t.closest('#fastOpen') || t.closest('#fastBook')) { openFast14(); return; }
