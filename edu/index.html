@@ -2244,7 +2244,38 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
   .feat-exam-tx span{font-size:13px!important}
   .feat-exam-go{font-size:25px!important}
 }
-</style>\n</head>
+</style>\n<style id="kkumitda-badge-visibility">
+/* 2027-01-01: make book certification badges visible */
+.shelf-cell{position:relative;z-index:4}
+.shelf-exams{position:relative;z-index:5;gap:10px!important;margin-top:10px!important}
+.shelf-exams .exj-chip{
+  min-height:48px!important;
+  padding:0 18px!important;
+  font-size:15px!important;
+  line-height:1.25!important;
+  border-width:2px!important;
+  box-shadow:0 3px 9px rgba(20,30,50,.12)!important;
+}
+.shelf-exam-note{
+  position:relative;z-index:5;
+  margin-top:2px!important;
+  font-size:14px!important;
+  line-height:1.45!important;
+  font-weight:900!important;
+  color:#5f5144!important;
+}
+.shelf-board{position:relative;z-index:1}
+@media (max-width:759px){
+  .shelf-exams{gap:8px!important;margin-top:8px!important}
+  .shelf-exams .exj-chip{
+    min-height:44px!important;
+    padding:0 12px!important;
+    font-size:13.5px!important;
+  }
+  .shelf-exam-note{font-size:12.5px!important}
+}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="glyph-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
