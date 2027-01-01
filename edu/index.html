@@ -131,8 +131,9 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
   border-bottom:1px solid #E9E2D4;
 }
 .site-head-in{
+  position:relative;
   max-width:1080px; margin:0 auto;
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
   padding:9px 16px; min-height:60px;
 }
 .brand{
@@ -145,12 +146,17 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
 .brand-div{width:1px; height:15px; background:#C9D3E4; flex:0 0 auto}
 .brand-sub{font-size:15.5px; font-weight:800; letter-spacing:-.01em; color:#1B56C4; white-space:nowrap}
 .head-search{
+  position:absolute; right:16px; top:50%; transform:translateY(-50%);
   flex:0 0 auto; min-height:38px; padding:0 14px;
   border-radius:999px; border:1px solid #D9E1EC; background:#F2F5FA; color:#46546E;
   font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap;
   transition:transform .12s ease-out;
 }
-.head-search:active{transform:scale(.96)}
+.head-search:active{transform:translateY(-50%) scale(.96)}
+@media (max-width:420px){
+  .brand-div, .brand-sub{display:none}
+  .brand{gap:6px}
+}
 @media (min-width:760px){
   .site-head-in{padding:12px 28px; min-height:78px}
   .brand{gap:12px}
@@ -158,7 +164,7 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
   .brand-word{font-size:19px}
   .brand-div{height:21px}
   .brand-sub{font-size:22px}
-  .head-search{min-height:44px; padding:0 20px; font-size:14px}
+  .head-search{right:28px; min-height:44px; padding:0 20px; font-size:14px}
 }
 
 /* ── 히어로 진도 카드 ── */
@@ -1157,6 +1163,23 @@ body.modal-open{overflow:hidden}
   .reader-layer{padding:18px}
   .reader{border-radius:24px; border:1px solid var(--line); box-shadow:var(--shadow-sheet); overflow:hidden}
 }
+/* 리더 화면 맨 위 중앙 고정 DY EDU LAB 로고 바 — 스크롤해도 항상 보인다 */
+.rd-logobar{
+  flex:0 0 auto; width:100%; height:calc(38px + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) 12px 0; box-sizing:border-box;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  position:sticky; top:0; z-index:4;
+  border:0; border-bottom:1px solid #E6DCC8;
+  background:rgba(252,246,234,.88);
+  -webkit-backdrop-filter:blur(10px) saturate(1.15); backdrop-filter:blur(10px) saturate(1.15);
+  font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.rd-logobar:active{background:rgba(252,246,234,.98)}
+.rd-logomark{flex:0 0 auto; width:27px; height:20px; display:block}
+.rd-logomark svg{display:block; width:100%; height:100%}
+.rd-logoword{font-size:12.5px; font-weight:900; letter-spacing:.035em; color:#17326E; white-space:nowrap; line-height:1}
+.rd-logosub{font-size:12px; font-weight:800; color:#1B56C4; white-space:nowrap; line-height:1}
+.rd-logobar + .rd-top{padding-top:8px}
 .rd-top{
   flex:0 0 auto;
   display:flex; align-items:center; gap:6px;
@@ -1348,6 +1371,44 @@ body.modal-open{overflow:hidden}
 .rd-ck[aria-pressed="true"] .rd-ck-t{color:var(--ok)}
 .rd-ck[aria-pressed="true"] .rd-ck-box{animation:ckpop .22s ease}
 @keyframes ckpop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* 🛠 오늘 바로 쓰는 장면 — 체크하면 추천 AI·한 줄 질문·예시 결과가 바로 아래에 펼쳐진다 */
+.rd-ckwrap{margin:8px 0 0}
+.rd-ckwrap > .rd-ck{margin:0}
+.rd-ck-hint{display:block; margin-top:2px; font-size:11.5px; line-height:1.4; font-weight:700; color:var(--quiet); opacity:.9}
+.rd-ck[aria-pressed="true"] .rd-ck-hint{display:none}
+.rd-ckres{
+  display:grid; grid-template-rows:0fr;
+  margin-top:0; opacity:0; visibility:hidden;
+  -webkit-user-select:text; user-select:text;
+  transition:grid-template-rows .28s ease, opacity .22s ease, margin-top .28s ease, visibility .28s;
+}
+.rd-ckwrap.on .rd-ckres{grid-template-rows:1fr; opacity:1; visibility:visible; margin-top:8px}
+.rd-ckres-in{min-height:0; overflow:hidden}
+.rd-ckres-card{
+  padding:11px 12px 12px; border-radius:13px;
+  background:color-mix(in srgb, #1B56C4 6%, var(--card));
+  border:1px solid color-mix(in srgb, #1B56C4 26%, var(--line));
+  box-shadow:var(--shadow);
+}
+.rd-ckres-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.rd-ai-badge{
+  display:inline-flex; align-items:center; gap:4px;
+  padding:4px 10px; border-radius:999px;
+  background:var(--key); color:var(--on-key);
+  font-size:12px; font-weight:900; line-height:1.3; letter-spacing:.01em;
+}
+.rd-ckres-lab{flex:1 1 auto; min-width:0; font-size:11.5px; font-weight:800; color:var(--quiet)}
+.rd-ckres-copy{min-height:32px; padding:0 10px; font-size:11.5px}
+.rd-ckres-q{display:flex; align-items:flex-start; gap:7px; margin-top:9px; font-size:14.5px; line-height:1.65; font-weight:700; color:var(--ink)}
+.rd-ckres-qn{
+  flex:0 0 20px; width:20px; height:20px; margin-top:2px; border-radius:6px;
+  background:var(--key); color:var(--on-key);
+  font-size:11px; font-weight:900; font-style:normal;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.rd-ckres-qt{flex:1 1 auto; min-width:0}
+.rd-ckres-ex{margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); font-size:13.5px; line-height:1.62; color:var(--ink)}
+.rd-ckres-exlab{display:block; margin-bottom:2px; font-size:11px; font-weight:900; color:var(--ok); letter-spacing:.02em}
 .rd-tags{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0}
 .rd-tags span{
   padding:5px 10px; border-radius:999px;
@@ -1917,6 +1978,11 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
 <!-- 과정 본문 리더 (전체 화면) -->
 <div class="reader-layer" id="readerLayer" hidden>
   <div class="reader b1" id="readerEl" role="dialog" aria-modal="true" aria-labelledby="rdTitle">
+    <button type="button" class="rd-logobar" id="rdLogoHome" aria-label="DY EDU LAB AI 서재 — 서재 홈으로 돌아가기">
+      <span class="rd-logomark"><svg viewBox="0 0 72 54" aria-hidden="true"><use href="#dy-logo"></use></svg></span>
+      <span class="rd-logoword">DY EDU LAB</span>
+      <span class="rd-logosub">AI 서재</span>
+    </button>
     <header class="rd-top">
       <button type="button" class="rd-tbtn" id="rdBack" aria-label="이전 화면으로">‹ 이전</button>
       <div class="rd-tmid"><span class="bk" id="rdBook">1권</span> · <span id="rdNo">01</span></div>
@@ -2375,9 +2441,18 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
   function rdExRow(l, x) {
     return '<div class="rd-exrow"><span class="rd-exrow-l">' + rich(l) + '</span><span class="rd-exrow-v">예: ' + rich(x) + '</span></div>';
   }
+  function syncCkWrap(btn, on) {
+    var w = btn.closest ? btn.closest('.rd-ckwrap') : null;
+    if (!w) return;
+    w.classList.toggle('on', on);
+    var box = w.querySelector('.rd-ckres');
+    if (box) box.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
   function initFields() {
     $$('#rdBody .rd-ck[data-ckk]').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', storeGet(btn.getAttribute('data-ckk')) === '1' ? 'true' : 'false');
+      var on = storeGet(btn.getAttribute('data-ckk')) === '1';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      syncCkWrap(btn, on);
     });
   }
   function toggleCk(btn) {
@@ -2385,6 +2460,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
     var on = btn.getAttribute('aria-pressed') !== 'true';
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     storeSet(k, on ? '1' : null);
+    syncCkWrap(btn, on);
   }
 
   function rich(s) {
@@ -2454,8 +2530,20 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
       rdState.ci += 1;
       var ckKey = CK_PREFIX + (rdState.id || '') + '.' + rdState.ci;
       var ckOn = storeGet(ckKey) === '1';
-      return '<button type="button" class="rd-ck" data-ckk="' + esc(ckKey) + '" aria-pressed="' + (ckOn ? 'true' : 'false') + '">' +
-        '<span class="rd-ck-box" aria-hidden="true">✓</span><span class="rd-ck-t">' + rich(b.x) + '</span></button>';
+      var ckBtn = '<button type="button" class="rd-ck" data-ckk="' + esc(ckKey) + '" aria-pressed="' + (ckOn ? 'true' : 'false') + '">' +
+        '<span class="rd-ck-box" aria-hidden="true">✓</span><span class="rd-ck-t">' + rich(b.x) +
+        (b.res ? '<span class="rd-ck-hint" aria-hidden="true">눌러서 예시 보기 ›</span>' : '') + '</span></button>';
+      if (!b.res) return ckBtn;
+      var r = b.res;
+      RD_COPY.push(r.q || '');
+      var rci = RD_COPY.length - 1;
+      var resH = '<div class="rd-ckres" aria-hidden="' + (ckOn ? 'false' : 'true') + '"><div class="rd-ckres-in"><div class="rd-ckres-card">' +
+        '<div class="rd-ckres-top"><span class="rd-ai-badge">🤖 ' + esc(r.who || 'AI') + '</span><span class="rd-ckres-lab">추천 AI</span>' +
+        (r.q ? '<button type="button" class="rd-copy rd-ckres-copy" data-copy="' + rci + '" aria-label="질문 복사">📋 복사</button>' : '') + '</div>' +
+        (r.q ? '<div class="rd-ckres-q"><i class="rd-ckres-qn" aria-hidden="true">Q</i><span class="rd-ckres-qt">' + rich(r.q) + '</span></div>' : '') +
+        (r.ex ? '<div class="rd-ckres-ex"><span class="rd-ckres-exlab">이렇게 돌아와요</span>' + rich(r.ex) + '</div>' : '') +
+        '</div></div></div>';
+      return '<div class="rd-ckwrap' + (ckOn ? ' on' : '') + '">' + ckBtn + resH + '</div>';
     }
     if (t === 'exrow') return rdExRow(b.l || '', b.x || '');
     if (t === 'field') return '';
@@ -2998,6 +3086,7 @@ body::before{content:"";display:block;height:4px;background:#0f5b48}
     if (navBtn) { navLesson(navBtn.getAttribute('data-rdnav')); return; }
     if (t.closest('#rdDone')) { toggleDone(t.closest('#rdDone').getAttribute('data-rddone')); return; }
     if (t.closest('#rdBack') || t.closest('#rdClose')) { closeReader(); return; }
+    if (t.closest('#rdLogoHome')) { closeReader(); switchTab('shelf'); return; }
     var termBtn = t.closest('[data-term]');
     if (termBtn) { openTerm(Number(termBtn.getAttribute('data-term'))); return; }
     var bookBtn = t.closest('[data-book]');
