@@ -1947,6 +1947,62 @@ body.modal-open{overflow:hidden}
 .bx-quit{min-height:44px; padding:0 14px; border:0; border-radius:999px; background:transparent; color:var(--quiet); font-size:12.5px; font-weight:800; cursor:pointer; text-decoration:underline}
 .bx-quit:active{transform:scale(.97)}
 
+/* ── 자격시험 안내(시작 전) · 합격/불합격 결과 · 오답노트 전용 화면 ── */
+.bxi-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:2px 0 10px}
+.bxi-back{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px 0 6px; border:0; border-radius:999px; background:transparent; color:var(--quiet); font-size:13.5px; font-weight:800; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.bxi-back:active{transform:scale(.97)}
+.bxi-card{padding:20px 16px 18px; border-radius:24px; background:var(--card); border:1.5px solid var(--line); box-shadow:var(--shadow); text-align:center}
+.bxi-kicker{text-align:center; margin-bottom:8px}
+.bxi-head{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; margin-bottom:8px}
+.bxi-sub{font-size:12.5px; font-weight:800; color:var(--quiet)}
+.bxi-title{margin:0 0 8px; font-size:23px; font-weight:900; letter-spacing:-.02em; line-height:1.28; color:var(--ink); word-break:keep-all}
+.bxi-desc{margin:0 auto; max-width:520px; font-size:13.5px; font-weight:600; color:var(--quiet); line-height:1.6; word-break:keep-all}
+.bxi-facts{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin:16px 0 0; padding:0; text-align:left}
+.bxi-fact{min-width:0; padding:11px 12px; border-radius:14px; background:var(--fill); border:1px solid var(--line)}
+.bxi-fact.wide{grid-column:1 / -1}
+.bxi-fact dt{font-size:11.5px; font-weight:800; color:var(--quiet); margin-bottom:3px}
+.bxi-fact dd{margin:0; font-size:15.5px; font-weight:900; color:var(--ink); line-height:1.4; word-break:keep-all}
+.bxi-fact dd small{display:block; margin-top:3px; font-size:12px; font-weight:700; color:var(--quiet); line-height:1.45; word-break:keep-all}
+.bxi-rules{margin:12px 0 0; padding:16px 14px 14px; border-radius:20px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow)}
+.bxi-rules h3{margin:0 0 12px; padding:0 2px; font-size:14.5px; font-weight:900; letter-spacing:-.01em; color:var(--ink)}
+.bxi-rules ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
+.bxi-rules li{display:flex; align-items:flex-start; gap:10px; min-width:0}
+.bxi-n{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; margin-top:1px; border-radius:999px; background:#E1EEFF; color:#1B56C4; font-size:12.5px; font-weight:900}
+.bxi-rules-tx{flex:1 1 auto; min-width:0}
+.bxi-rules-tx b{display:block; font-size:14.5px; font-weight:900; color:var(--ink); line-height:1.4}
+.bxi-rules-tx span{display:block; margin-top:1px; font-size:13px; font-weight:600; color:var(--quiet); line-height:1.6; word-break:keep-all}
+.bxi-best{margin:12px 2px 0; text-align:center; font-size:12.5px; font-weight:800; color:var(--quiet); line-height:1.5}
+.bxi-best b{color:#1B56C4; font-size:14px; font-weight:900}
+.bxi-start{display:flex; width:100%; min-height:60px; margin-top:14px; font-size:18.5px; letter-spacing:-.01em}
+.bxc-card.is-pass{box-shadow:0 14px 28px -16px rgba(16,34,72,.65), inset 0 0 0 1.5px rgba(232,198,122,.55)}
+.bxc-card.is-fail{box-shadow:0 14px 28px -16px rgba(16,34,72,.65), inset 0 0 0 1.5px rgba(255,141,122,.38)}
+.bxc-msg{margin:14px 2px 0; font-size:17.5px; font-weight:900; letter-spacing:-.01em; line-height:1.45; color:#FFFFFF; word-break:keep-all}
+.bxc-msgsub{margin:7px 2px 0; font-size:13.5px; font-weight:700; line-height:1.55; color:rgba(255,255,255,.82); word-break:keep-all}
+.bxc-stats{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:16px 0 0}
+.bxc-stat{min-width:0; padding:10px 4px; border-radius:14px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14)}
+.bxc-stat span{display:block; margin-bottom:3px; font-size:11.5px; font-weight:800; color:rgba(255,255,255,.72)}
+.bxc-stat b{display:block; font-size:16px; font-weight:900; color:#FFFFFF; line-height:1.3; white-space:nowrap}
+.bxc-actions{display:flex; flex-direction:column; gap:10px; margin:14px 0 0}
+.bxc-full{display:flex; width:100%; min-width:0}
+.bxc-primary{min-height:60px; font-size:18px; letter-spacing:-.01em}
+.bxc-cnt{display:inline-flex; align-items:center; margin-left:7px; padding:2px 9px; border-radius:999px; background:rgba(128,128,128,.24); font-size:12px; font-weight:900; line-height:1.5; white-space:nowrap}
+.bxc-pair{margin:0}
+.bxn-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:2px 0 10px}
+.bxn-back{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 12px 0 6px; border:0; border-radius:999px; background:transparent; color:var(--quiet); font-size:13.5px; font-weight:800; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.bxn-back:active{transform:scale(.97)}
+.bxn-head{padding:2px 2px 12px}
+.bxn-title{margin:4px 0 6px; font-size:24px; font-weight:900; letter-spacing:-.02em; line-height:1.25; color:var(--ink); word-break:keep-all}
+.bxn-sub{margin:0; font-size:13.5px; font-weight:600; color:var(--quiet); line-height:1.6; word-break:keep-all}
+.bxn-sum{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+.bxn-pill{display:inline-flex; align-items:center; min-height:30px; padding:0 11px; border-radius:999px; background:var(--fill); color:var(--quiet); font-size:12px; font-weight:800; white-space:nowrap}
+.bxn-pill.bad{background:#FFE1DC; color:#A1222F}
+.bxn-foot{display:flex; flex-direction:column; gap:10px; margin-top:16px}
+@media (prefers-color-scheme: dark){
+  .bxi-n{background:#1E3A66; color:#8BB6FF}
+  .bxi-best b{color:#8BB6FF}
+  .bxn-pill.bad{background:#6A1F2B; color:#FFE1DC}
+}
+
 /* ── 자격검정시험 바로가기 칩 · 책장 책-시험 이름 배지 ── */
 .exjump{
   margin:10px 0 12px; padding:12px 12px 12px; border-radius:18px;
@@ -3404,8 +3460,10 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
 
   function renderExamTab() {
     /* 책별 자격시험을 푸는 중이면 그 화면을 그대로 보여 줍니다. */
+    if (BEX.trackId && BEX.screen === 'intro') { renderBookIntro(); return; }
     if (BEX.trackId && BEX.screen === 'quiz' && BEX.list.length) { renderBookQuiz(); return; }
     if (BEX.trackId && BEX.screen === 'result' && BEX.list.length && BEX.result) { renderBookResult(); return; }
+    if (BEX.trackId && BEX.screen === 'review' && BEX.list.length && BEX.result) { renderBookReview(); return; }
     if (!EXAM.best) EXAM.best = examReadBest();
     var hasTracks = bookExamTracks().length > 0;
     if (!examAll().length && !hasTracks) {
@@ -3613,7 +3671,7 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
 
   function examChipClass(t) { return t.lv === '2급' ? 'exj-c2' : (t.lv === '1급' ? 'exj-c1' : 'exj-cx'); }
   function examChipHTML(t, label) {
-    return '<button type="button" class="exj-chip ' + examChipClass(t) + '" data-bookexam="' + esc(t.id) + '" aria-label="' + esc(t.name) + ' — ' + t.qs.length + '문항 · ' + t.pass + '점 합격 · 바로 시작">' + esc(label || t.name) + '</button>';
+    return '<button type="button" class="exj-chip ' + examChipClass(t) + '" data-bookexam="' + esc(t.id) + '" aria-label="' + esc(t.name) + ' — ' + t.qs.length + '문항 · ' + t.pass + '점 합격 · 시험 안내 보기">' + esc(label || t.name) + '</button>';
   }
   /* 자격검정시험 바로가기 — 7개 시험 이름을 그대로 보여 주고 누르면 그 시험으로 바로 들어가요 */
   function quickJumpHTML() {
@@ -3712,14 +3770,76 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     startBookExam(id);
   }
 
+  /* 시험을 열면 바로 1번 문제가 아니라 안내 화면부터 보여 줍니다. */
   function startBookExam(id) {
     var t = bookExamFind(id);
     if (!t) { toast('시험을 찾지 못했어요'); return; }
     BEX.trackId = t.id; BEX.list = t.qs.slice(); BEX.idx = 0; BEX.answers = [];
     for (var i = 0; i < BEX.list.length; i++) BEX.answers.push(null);
+    BEX.result = null; BEX.newBest = false; BEX.filter = 'wrong'; BEX.screen = 'intro';
+    renderBookIntro();
+    window.scrollTo(0, 0);
+  }
+
+  /* 안내 화면의 ‘시험 시작하기 ›’ — 답을 비우고 1번 문제부터 다시 시작합니다. */
+  function beginBookExam() {
+    var t = bookExamFind(BEX.trackId);
+    if (!t) { toast('시험을 찾지 못했어요'); return; }
+    BEX.list = t.qs.slice(); BEX.idx = 0; BEX.answers = [];
+    for (var i = 0; i < BEX.list.length; i++) BEX.answers.push(null);
     BEX.result = null; BEX.newBest = false; BEX.filter = 'wrong'; BEX.screen = 'quiz';
     renderBookQuiz();
     window.scrollTo(0, 0);
+  }
+
+  /* 합격에 필요한 맞은 문제 수 — 점수 반올림(100점 환산)과 같은 계산으로 찾습니다. */
+  function bookExamNeedPass(t) {
+    var n = t.qs.length;
+    for (var c = 0; c <= n; c++) if (examScore(c, n) >= t.pass) return c;
+    return n;
+  }
+
+  /* ── 시험 안내 화면 (1번 문제 전) ── */
+  function renderBookIntro() {
+    var t = bookExamFind(BEX.trackId);
+    if (!t) return;
+    var n = t.qs.length;
+    var need = bookExamNeedPass(t);
+    var b = bookExamBest(t.id);
+    var bestTx = b
+      ? '<p class="bxi-best">내 최고 점수 <b>' + b.score + '점</b> · ' + (b.pass ? '합격' : '불합격') + (b.at ? ' · ' + esc(b.at) : '') + '</p>'
+      : '';
+    var scopeSmall = '교재 ' + (t.books || '-') + (t.subnote ? ' · ' + esc(t.subnote) : '');
+    $('#examRoot').innerHTML =
+      '<div class="ex-wrap ex-intro" style="--bx:' + esc(t.color) + '">' +
+        '<div class="bxi-top">' +
+          '<button type="button" class="bxi-back" data-bexhub="1">‹ 돌아가기</button>' +
+          '<span class="ex-mode-tag">자격시험 안내</span>' +
+        '</div>' +
+        '<article class="bxi-card">' +
+          '<span class="ex-kicker bxi-kicker">DY에듀랩 AI 서재 자격시험</span>' +
+          '<div class="bxi-head"><span class="ex-lv ' + bookExamLvClass(t) + '">' + esc(t.lv) + '</span><span class="bxi-sub">' + esc(t.sub) + '</span></div>' +
+          '<h2 class="bxi-title">' + esc(t.name) + ' 자격시험 안내</h2>' +
+          '<p class="bxi-desc">' + esc(t.desc) + '</p>' +
+          '<dl class="bxi-facts">' +
+            '<div class="bxi-fact"><dt>문항 수</dt><dd>' + n + '문항<small>4지선다 · ①~④ 중 하나 고르기</small></dd></div>' +
+            '<div class="bxi-fact"><dt>합격 기준</dt><dd>' + t.pass + '점 이상<small>100점 만점 · ' + n + '문항 중 ' + need + '개 이상 맞히면 합격</small></dd></div>' +
+            '<div class="bxi-fact"><dt>권장 시간</dt><dd>' + t.minutes + '분<small>' + t.minutes + '분 안에 다 풀면 좋아요</small></dd></div>' +
+            '<div class="bxi-fact"><dt>난이도</dt><dd>' + esc(t.lv) + '<small>' + esc(t.subnote || '기본 확인') + '</small></dd></div>' +
+            '<div class="bxi-fact wide"><dt>출제 범위</dt><dd>' + esc(t.sub) + '<small>' + scopeSmall + '</small></dd></div>' +
+          '</dl>' +
+        '</article>' +
+        '<section class="bxi-rules" aria-label="시험 진행 규칙">' +
+          '<h3>알아 두고 시작해요</h3>' +
+          '<ul>' +
+            '<li><span class="bxi-n" aria-hidden="true">1</span><div class="bxi-rules-tx"><b>중간 이동 가능</b><span>‘이전’·‘다음’으로 오가도 고른 답은 그대로 남아요. 마음이 바뀐 답은 다시 눌러 바꿀 수 있어요.</span></div></li>' +
+            '<li><span class="bxi-n" aria-hidden="true">2</span><div class="bxi-rules-tx"><b>모든 문항 선택 후 제출</b><span>마지막 문항에서 ‘채점하기’를 누르면 제출돼요. 안 고른 문제는 틀린 것으로 계산해요.</span></div></li>' +
+            '<li><span class="bxi-n" aria-hidden="true">3</span><div class="bxi-rules-tx"><b>바로 채점 및 해설</b><span>제출하면 바로 점수와 합격·불합격이 나오고, 틀린 문제는 오답노트에서 정답과 쉬운 해설로 다시 볼 수 있어요.</span></div></li>' +
+          '</ul>' +
+        '</section>' +
+        bestTx +
+        '<button type="button" class="ex-btn ex-btn-main bxi-start" data-bexbegin="1">시험 시작하기 ›</button>' +
+      '</div>';
   }
 
   function renderBookQuiz() {
@@ -3826,36 +3946,96 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     '</article>';
   }
 
+  /* ── 결과 화면: 합격(PASS) / 불합격(FAIL) ── */
   function renderBookResult() {
     var t = bookExamFind(BEX.trackId), r = BEX.result;
     if (!t || !r) return;
-    var list = BEX.list, n = list.length;
-    var wrongN = r.wrong.length;
-    var idxs = [];
-    for (var i = 0; i < n; i++) if (BEX.filter === 'all' || BEX.answers[i] !== list[i].ans) idxs.push(i);
-    var items = idxs.map(function (i) { return bookReviewItem(list[i], i, t); }).join('');
-    var reviewHTML = items || '<div class="ex-rv-empty">틀린 문제가 없어요. 전부 맞혔어요! 🎉</div>';
+    var n = r.total, wrongN = r.wrong.length, pass = !!r.pass;
     var best = bookExamBest(t.id);
+    var passMsg = pass
+      ? '<p class="bxc-msg">수고하셨습니다! 축하드립니다, 합격하셨습니다 🎉</p>'
+      : '<p class="bxc-msg">수고하셨습니다! 이번엔 합격 기준에 조금 모자랐어요.</p>' +
+        '<p class="bxc-msgsub">틀린 문제만 오답노트에서 바로 복습하고 다시 도전해 보세요.</p>';
+    var actions = '';
+    if (pass) {
+      if (wrongN > 0) {
+        actions += '<button type="button" class="ex-btn ex-btn-main bxc-full bxc-primary" data-bexreview="wrong">오답노트 보기<span class="bxc-cnt">' + wrongN + '문제</span></button>';
+        actions += '<button type="button" class="ex-btn ex-btn-soft bxc-full" data-bexreview="all">전체 해설 보기</button>';
+      } else {
+        actions += '<button type="button" class="ex-btn ex-btn-main bxc-full bxc-primary" data-bexreview="all">전체 해설 보기</button>';
+      }
+      actions += '<div class="ex-actions bxc-pair">' +
+        '<button type="button" class="ex-btn ex-btn-soft" data-bexretry="1">다시 풀기</button>' +
+        '<button type="button" class="ex-btn ex-btn-soft" data-bexhub="1">다른 시험 보기</button>' +
+      '</div>';
+    } else {
+      actions += '<button type="button" class="ex-btn ex-btn-main bxc-full bxc-primary" data-bexreview="wrong">오답노트 바로 보기 ›</button>';
+      actions += '<button type="button" class="ex-btn ex-btn-soft bxc-full" data-bexreview="all">전체 해설 보기</button>';
+      actions += '<div class="ex-actions bxc-pair">' +
+        '<button type="button" class="ex-btn ex-btn-soft" data-bexretry="1">다시 도전하기</button>' +
+        '<button type="button" class="ex-btn ex-btn-soft" data-bexhub="1">다른 시험 보기</button>' +
+      '</div>';
+    }
     $('#examRoot').innerHTML =
-      '<div class="ex-wrap ex-result">' +
-        '<div class="ex-sccard">' +
+      '<div class="ex-wrap ex-result" style="--bx:' + esc(t.color) + '">' +
+        '<div class="ex-sccard bxc-card ' + (pass ? 'is-pass' : 'is-fail') + '">' +
           '<span class="ex-kicker">채점 결과 · ' + esc(t.name) + '</span>' +
           '<div class="ex-score"><b>' + r.score + '</b><small>점</small></div>' +
-          '<div class="ex-badge ' + (r.pass ? 'pass' : 'fail') + '">' + (r.pass ? '합격' : '불합격') + '</div>' +
-          '<p class="ex-count">' + r.correct + ' / ' + r.total + ' 맞음 · 틀린 문제 ' + wrongN + '개</p>' +
+          '<div class="ex-badge ' + (pass ? 'pass' : 'fail') + '">' + (pass ? '합격' : '불합격') + '</div>' +
+          passMsg +
+          '<div class="bxc-stats">' +
+            '<div class="bxc-stat"><span>맞은 문제</span><b>' + r.correct + ' / ' + n + '</b></div>' +
+            '<div class="bxc-stat"><span>틀린 문제</span><b>' + wrongN + '개</b></div>' +
+            '<div class="bxc-stat"><span>합격 기준</span><b>' + t.pass + '점</b></div>' +
+          '</div>' +
           '<p class="ex-passline">' + esc(t.name) + ' 합격 기준 ' + t.pass + '점 이상 · 100점 환산</p>' +
           (BEX.newBest ? '<p class="ex-newbest">🎉 새 최고 점수!</p>' : (best ? '<p class="ex-newbest">최고 점수 ' + best.score + '점</p>' : '')) +
         '</div>' +
-        '<div class="ex-actions">' +
-          '<button type="button" class="ex-btn ex-btn-main" data-bexagain="1">다시 풀기</button>' +
-          '<button type="button" class="ex-btn ex-btn-soft" data-bexhub="1">다른 시험 고르기</button>' +
+        '<div class="bxc-actions">' + actions + '</div>' +
+      '</div>';
+  }
+
+  /* ── 오답노트(틀린 문제만) · 전체 해설 전용 화면 ── */
+  function renderBookReview() {
+    var t = bookExamFind(BEX.trackId), r = BEX.result;
+    if (!t || !r) return;
+    var list = BEX.list, n = list.length, wrongN = r.wrong.length;
+    var wrongOnly = BEX.filter !== 'all';
+    var idxs = [];
+    for (var i = 0; i < n; i++) if (!wrongOnly || BEX.answers[i] !== list[i].ans) idxs.push(i);
+    var items = idxs.map(function (i) { return bookReviewItem(list[i], i, t); }).join('');
+    var emptyTx = wrongOnly
+      ? '<div class="ex-rv-empty">틀린 문제가 없어요. 전부 맞혔어요! 🎉</div>'
+      : '<div class="ex-rv-empty">보여 줄 해설이 없어요.</div>';
+    var title = wrongOnly ? ('오답노트 · 틀린 문제 ' + wrongN + '개') : ('전체 해설 · ' + n + '문항');
+    var sub = wrongOnly
+      ? '내가 고른 답과 정답, 쉬운 해설을 한 문제씩 모아 봤어요. 틀린 문제만 다시 확인하면 돼요.'
+      : '맞힌 문제까지 모든 문항의 내 답·정답·쉬운 해설을 차례대로 봐요.';
+    var retryLabel = wrongOnly ? '다시 도전하기' : '다시 풀기';
+    $('#examRoot').innerHTML =
+      '<div class="ex-wrap ex-result bxn-wrap" style="--bx:' + esc(t.color) + '">' +
+        '<div class="bxn-top">' +
+          '<button type="button" class="bxn-back" data-bexback="1">‹ 결과로 돌아가기</button>' +
+          '<span class="ex-mode-tag">' + (wrongOnly ? '오답노트' : '전체 해설') + '</span>' +
         '</div>' +
-        '<div class="ex-toggle" role="tablist" aria-label="해설 보기 범위">' +
-          '<button type="button" role="tab" class="ex-tg' + (BEX.filter === 'wrong' ? ' active' : '') + '" aria-selected="' + (BEX.filter === 'wrong') + '" data-bexfilter="wrong">틀린 문제만 보기 (' + wrongN + ')</button>' +
-          '<button type="button" role="tab" class="ex-tg' + (BEX.filter === 'all' ? ' active' : '') + '" aria-selected="' + (BEX.filter === 'all') + '" data-bexfilter="all">전체 해설 보기</button>' +
+        '<div class="bxn-head">' +
+          '<span class="ex-kicker">' + esc(t.name) + ' · ' + (r.pass ? '합격' : '불합격') + ' · ' + r.score + '점</span>' +
+          '<h2 class="bxn-title">' + title + '</h2>' +
+          '<p class="bxn-sub">' + sub + '</p>' +
         '</div>' +
-        '<div class="ex-review">' + reviewHTML + '</div>' +
-        '<button type="button" class="ex-btn ex-btn-main ex-again-big" data-bexagain="1" style="display:flex;width:100%">다시 풀기</button>' +
+        '<div class="bxn-sum">' +
+          '<span class="bxn-pill bad">틀린 문제 ' + wrongN + '개</span>' +
+          '<span class="bxn-pill">맞은 문제 ' + r.correct + '개</span>' +
+          '<span class="bxn-pill">합격 기준 ' + t.pass + '점</span>' +
+        '</div>' +
+        '<div class="ex-review">' + (items || emptyTx) + '</div>' +
+        '<div class="bxn-foot">' +
+          '<button type="button" class="ex-btn ex-btn-main bxc-full" data-bexretry="1">' + retryLabel + '</button>' +
+          '<div class="ex-actions bxc-pair">' +
+            '<button type="button" class="ex-btn ex-btn-soft" data-bexback="1">결과로 돌아가기</button>' +
+            '<button type="button" class="ex-btn ex-btn-soft" data-bexhub="1">다른 시험 보기</button>' +
+          '</div>' +
+        '</div>' +
       '</div>';
   }
 
@@ -3943,10 +4123,13 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     var bxNav = t.closest('[data-bexnav]');
     if (bxNav) { moveBook(bxNav.getAttribute('data-bexnav')); return; }
     if (t.closest('[data-bexgrade]')) { gradeBookExam(); return; }
-    if (t.closest('[data-bexagain]')) { startBookExam(BEX.trackId); return; }
+    if (t.closest('[data-bexbegin]') || t.closest('[data-bexretry]') || t.closest('[data-bexagain]')) { beginBookExam(); return; }
+    var bxReviewBtn = t.closest('[data-bexreview]');
+    if (bxReviewBtn) { BEX.filter = bxReviewBtn.getAttribute('data-bexreview'); BEX.screen = 'review'; renderBookReview(); window.scrollTo(0, 0); return; }
+    if (t.closest('[data-bexback]')) { if (BEX.result) { BEX.screen = 'result'; renderBookResult(); window.scrollTo(0, 0); } return; }
     if (t.closest('[data-bexhub]')) { goBookExamHub(); return; }
     var bxFilter = t.closest('[data-bexfilter]');
-    if (bxFilter) { BEX.filter = bxFilter.getAttribute('data-bexfilter'); var bxY = window.pageYOffset || 0; renderBookResult(); window.scrollTo(0, bxY); return; }
+    if (bxFilter) { BEX.filter = bxFilter.getAttribute('data-bexfilter'); BEX.screen = 'review'; renderBookReview(); var bxY = window.pageYOffset || 0; window.scrollTo(0, bxY); return; }
     var exFilterBtn = t.closest('[data-exfilter]');
     if (exFilterBtn) { EXAM.filter = exFilterBtn.getAttribute('data-exfilter'); var exY = window.pageYOffset || 0; renderExamResult(); window.scrollTo(0, exY); return; }
     if (t.closest('#fastOpen') || t.closest('#fastBook')) { openFast14(); return; }
