@@ -3910,9 +3910,9 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     tracks.forEach(function (t) { totalQ += t.qs.length; });
     var bookSec = tracks.length
       ? '<div class="ex-head">' +
-          '<span class="ex-kicker">DY에듀랩 AI 서재 자격시험</span>' +
+          '<span class="ex-kicker">연습용 기출문제 · DY에듀랩 AI 서재</span>' +
           '<h2 class="ex-title">책별 자격시험 7세트</h2>' +
-          '<p class="ex-sub">등록 신청 예정 · 학습·시연용 자격시험 · ' + tracks.length + '세트 · ' + totalQ + '문항 · 4지선다</p>' +
+          '<p class="ex-sub">연습용 기출문제 · 시간 초과 자동 종료 없음 · ' + tracks.length + '세트 · ' + totalQ + '문항 · 4지선다</p>' +
         '</div>' +
         '<div class="ex-pass"><b>책마다 난이도와 합격 기준이 달라요</b><span>2급 60점 이상 · 1급과 실전 70점 이상 · 100점 환산</span></div>' +
         '<div class="bx-list">' + tracks.map(bookExamCardHTML).join('') + '</div>' +
@@ -4398,17 +4398,17 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
       '<div class="ex-wrap ex-intro" style="--bx:' + esc(t.color) + '">' +
         '<div class="bxi-top">' +
           '<button type="button" class="bxi-back" data-bexhub="1">‹ 돌아가기</button>' +
-          '<span class="ex-mode-tag">자격시험 안내</span>' +
+          '<span class="ex-mode-tag">연습용 기출문제</span>' +
         '</div>' +
         '<article class="bxi-card">' +
-          '<span class="ex-kicker bxi-kicker">DY에듀랩 AI 서재 자격시험</span>' +
+          '<span class="ex-kicker bxi-kicker">연습용 기출문제 · DY에듀랩 AI 서재</span>' +
           '<div class="bxi-head"><span class="ex-lv ' + bookExamLvClass(t) + '">' + esc(t.lv) + '</span><span class="bxi-sub">' + esc(t.sub) + '</span></div>' +
           '<h2 class="bxi-title">' + esc(t.name) + ' 자격시험 안내</h2>' +
           '<p class="bxi-desc">' + esc(t.desc) + '</p>' +
           '<dl class="bxi-facts">' +
             '<div class="bxi-fact"><dt>문항 수</dt><dd>' + n + '문항<small>' + (plan.weighted ? ('일반 ' + plan.plain + ' · 3D·일러스트 ' + plan.img + ' · 동영상 ' + plan.vid) : '4지선다 · ①~④ 중 하나 고르기') + '</small></dd></div>' +
             '<div class="bxi-fact"><dt>합격 기준</dt><dd>' + t.pass + '점 이상<small>' + passSmall + '</small></dd></div>' +
-            '<div class="bxi-fact"><dt>권장 시간</dt><dd>' + t.minutes + '분<small>' + t.minutes + '분 안에 다 풀면 좋아요</small></dd></div>' +
+            '<div class="bxi-fact"><dt>권장 시간</dt><dd>' + t.minutes + '분<small>' + t.minutes + '분 안에 풀면 좋아요 · 자동 종료 없음</small></dd></div>' +
             '<div class="bxi-fact"><dt>난이도</dt><dd>' + esc(t.lv) + '<small>' + esc(t.subnote || '기본 확인') + '</small></dd></div>' +
             '<div class="bxi-fact wide"><dt>출제 범위</dt><dd>' + esc(t.sub) + '<small>' + scopeSmall + '</small></dd></div>' +
           '</dl>' +
@@ -4445,7 +4445,7 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     var media = examMediaHTML(q);
     $('#examRoot').innerHTML =
       '<div class="ex-wrap ex-quiz">' +
-        '<div class="ex-top"><span class="ex-mode-tag">' + esc(t.name) + '</span><span class="ex-top-r">' + ptBadge + '<span class="ex-prog-n" aria-live="polite"><b>' + (i + 1) + '</b> / ' + n + '</span></span></div>' +
+        '<div class="ex-top"><span class="ex-mode-tag">연습용 기출문제 · ' + esc(t.name) + '</span><span class="ex-top-r">' + ptBadge + '<span class="ex-prog-n" aria-live="polite"><b>' + (i + 1) + '</b> / ' + n + '</span></span></div>' +
         '<div class="ex-bar" role="progressbar" aria-label="풀이 진행" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (i + 1) + '"><i style="width:' + ((i + 1) / n * 100).toFixed(1) + '%"></i></div>' +
         '<div class="ex-qcard">' +
           '<div class="ex-qhead"><span class="ex-qtag ' + tag.cls + '">' + esc(tag.text) + '</span></div>' +
