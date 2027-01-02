@@ -2427,6 +2427,60 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
   .edu-copyright{margin:32px 12px 88px;padding:18px 10px 22px;font-size:13px}
 }
 </style>
+<style id="kkumitda-v4-covers">
+/* 2027-01-02: v4 실물 질감 표지 6권 — 표지 위 HTML 글자·그라데이션·중복 배지 제거, 6권 2열×3행(모바일)·3열×2행(PC) 대칭 */
+#fastExamBadges, .shelf-exams-solo { display: none !important; }
+.bkbtn-shade, .bkbtn-brand, .bkbtn-badge, .bkbtn-title, .bkbtn-publisher, .bkbtn-foot { display: none !important; }
+.bkbtn-3d { aspect-ratio: 312/345; filter: drop-shadow(0 9px 9px rgba(40,30,18,.20)); }
+.bkbtn-cover {
+  background: #F3EEE2;
+  box-shadow: inset 0 0 0 1px rgba(20,24,38,.22), inset 0 0 0 2.5px rgba(255,255,255,.30), -1px 0 2px rgba(0,0,0,.20);
+}
+.bkbtn-cover > img { object-fit: cover; }
+.bkbtn-pages { box-shadow: inset 2px 0 3px rgba(0,0,0,.22), 4px 0 0 -1px var(--sp), 0 3px 5px rgba(40,30,18,.18); }
+
+/* 6권 한 매대: 모바일 2열 × 3행 / PC 3열 × 2행 */
+.shelf-all { margin-top: 14px; }
+.shelf-all .shelf-head { margin-bottom: 10px; }
+#shelfRowAll {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: 16px 12px !important;
+  align-items: start !important;
+  justify-items: center !important;
+  max-width: 1040px !important;
+  margin: 0 auto !important;
+  padding: 0 2px 18px !important;
+  width: 100% !important;
+}
+@media (min-width: 760px) {
+  #shelfRowAll { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 24px 30px !important; padding: 0 20px 26px !important; }
+}
+@media (max-width: 420px) {
+  #shelfRowAll { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+}
+.shelf-all .shelf-cell { width: 100% !important; max-width: none !important; gap: 7px !important; align-items: center !important; }
+.shelf-all .shelf-cell .bkbtn { width: 100% !important; max-width: 168px !important; }
+@media (min-width: 760px) { .shelf-all .shelf-cell .bkbtn { max-width: 236px !important; } }
+
+/* 책 아래 캡션 — 표지를 가리지 않고 진행률·쪽수만 작게 */
+.bk-cap { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.35; color: #5D5348; word-break: keep-all; }
+.bk-cap b { font-weight: 900; color: #201A16; }
+.bk-cap-sub { font-size: 12.5px; font-weight: 600; color: #8A7D6E; }
+.bk-cap-btn { margin-top: 3px; min-height: 34px; padding: 0 13px; border: 1px solid #E4D6BC; border-radius: 999px; background: #FFF9EC; color: #7A4A12; font-size: 13px; font-weight: 800; cursor: pointer; }
+.bk-cap-btn:active { transform: scale(.96); }
+@media (min-width: 760px) {
+  .bk-cap { font-size: 15px; }
+  .bk-cap-sub { font-size: 13.5px; }
+  .bk-cap-btn { font-size: 14.5px; min-height: 38px; padding: 0 17px; }
+}
+@media (prefers-color-scheme: dark) {
+  .bk-cap { color: #B3BACB; }
+  .bk-cap b { color: #F5EFE2; }
+  .bk-cap-sub { color: #929BB0; }
+  .bk-cap-btn { background: #1C2942; border-color: #33456A; color: #FFD08A; }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2489,52 +2543,15 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
       <div id="shelfHome">
         <div id="continueBar"></div>
 
-        <!-- ① 책부터 골라 보세요 — 1·2권 → 3·4권 → 2주 속성편(매니아 심화) 순서 -->
+        <!-- ① 책부터 골라 보세요 — 1~4권 · 2주 속성편 · 6권 기출문제집(시험 허브) 6권 대칭 -->
         <div class="shelf-step-head">
           <span class="step-no" aria-hidden="true">①</span>
-          <div class="step-tx"><b>책부터 골라 보세요</b><span>표지를 누르면 바로 책이 열려요</span></div>
+          <div class="step-tx"><b>책부터 골라 보세요</b><span>표지를 누르면 책이 열려요 · 기출문제집은 시험으로</span></div>
         </div>
 
-        <section class="shelf-sec" aria-label="1·2권 입문·기본 서가">
-          <div class="shelf-head"><h2>1 · 2권 — 입문 · 기본</h2><span class="sh-note">AI 입문 · 업무 비서</span></div>
-          <div class="shelf-row" id="shelfRowA"></div>
-          <div class="shelf-board" aria-hidden="true"></div>
-        </section>
-
-        <section class="shelf-sec" aria-label="3·4권 질문법·마케팅 서가">
-          <div class="shelf-head"><h2>3 · 4권 — 질문법 · 마케팅</h2><span class="sh-note">질문 설계 · 고객 문장</span></div>
-          <div class="shelf-row" id="shelfRowB"></div>
-          <div class="shelf-board" aria-hidden="true"></div>
-        </section>
-
-        <section class="shelf-sec shelf-feat" aria-label="2주 속성편 실전 14일">
-          <div class="shelf-head"><h2>2주 속성편 — 실전 14일</h2><span class="sh-note hot">매니아 심화</span></div>
-          <div class="feature">
-            <div class="feature-book">
-              <button type="button" class="bkbtn bkbtn-fast" id="fastBook" data-fast="1" style="--sp:#8A1612;--ac:#C22A20" aria-label="2주 속성편 《AI 2주 속성편 — 매니아 실전 14일》 — 본문 58쪽 / 전체 69쪽, 매니아 실전">
-                <span class="bkbtn-3d">
-                  <span class="bkbtn-spine" aria-hidden="true"></span>
-                  <span class="bkbtn-cover">
-                    <img src="img/cover_fast14.webp" alt="2주 속성편 실전 14일 표지" decoding="async">
-                    <span class="bkbtn-shade" aria-hidden="true"></span>
-                    <span class="bkbtn-brand">DY에듀랩 × 최강본부<i></i></span>
-                    <span class="bkbtn-badge">속성</span>
-                    <span class="bkbtn-title"><b>2주 속성편</b><b>실전 14일</b></span>
-                    <span class="bkbtn-publisher">발행인 최강본부 · 박도현</span>
-                    <span class="bkbtn-foot"><i></i><span>Day 01 ~ 14 · <b id="fastDoneN">0 / 14</b></span><span class="bkbtn-pg" id="fastBookPg">본문 58쪽 / 전체 69쪽</span></span>
-                  </span>
-                  <span class="bkbtn-pages" aria-hidden="true"></span>
-                </span>
-              </button>
-            </div>
-            <div class="feature-txt">
-              <span class="feat-tag">매니아 실전</span>
-              <h3 class="feat-title">GPT · Claude · Gemini</h3>
-              <p class="feat-sub">주거니 받거니 실전 압축</p>
-              <p class="feat-desc">피클 · 어사이드 · 뮤즈 · 스카이다이브<br>AI (에이아이) 비서 4대장 역할 분담 · 활용 공식</p>
-              <button type="button" class="feat-btn" id="fastOpen">펼쳐 보기 ›</button>
-            </div>
-          </div>
+        <section class="shelf-sec shelf-all" aria-label="AI 서재 책 6권 서가">
+          <div class="shelf-head"><h2>전체 6권</h2><span class="sh-note">입문 → 질문법 → 실전 → 기출</span></div>
+          <div class="shelf-row" id="shelfRowAll"></div>
           <div class="shelf-board" aria-hidden="true"></div>
         </section>
 
@@ -2828,14 +2845,16 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     bar.setAttribute('aria-valuenow', String(n));
   }
 
-  /* ── 책장 (v5 3D 양장본 · 실사 표지) ── */
+  /* ── 책장 (v4 실물 질감 표지 6권 · 3D 양장본) ── */
+  var COVER_VER = '?v=4';
   var BOOK3D = {
-    1: { sp: '#16347C', ac: '#1B5AC8', cover: 'img/cover_b1.webp', badge: '1권', tl: ['AI, 나도', '할 수 있다'] },
-    2: { sp: '#0C4E38', ac: '#11805A', cover: 'img/cover_b2.webp', badge: '2권', tl: ['아침부터 퇴근까지', '챗지피티 비서'] },
-    3: { sp: '#3A1C70', ac: '#5E35B8', cover: 'img/cover_b3.webp', badge: '3권', tl: ['원하는 답을', '끌어내는 질문법'] },
-    4: { sp: '#701424', ac: '#B02B46', cover: 'img/cover_b4.webp', badge: '4권', tl: ['고객의 눈길을', '끄는 첫 문장'] }
+    1: { sp: '#16347C', ac: '#1B5AC8', cover: 'img/cover_b1.webp' + COVER_VER },
+    2: { sp: '#0C4E38', ac: '#11805A', cover: 'img/cover_b2.webp' + COVER_VER },
+    3: { sp: '#3A1C70', ac: '#5E35B8', cover: 'img/cover_b3.webp' + COVER_VER },
+    4: { sp: '#701424', ac: '#B02B46', cover: 'img/cover_b4.webp' + COVER_VER }
   };
-  var FAST_STYLE = { sp: '#8A1612', ac: '#C22A20', cover: 'img/cover_fast14.webp' };
+  var FAST_STYLE = { sp: '#8A1612', ac: '#C22A20', cover: 'img/cover_fast14.webp' + COVER_VER };
+  var EXAM_COVER = 'img/cover_exam.webp' + COVER_VER;
 
   /* 쪽수는 ‘본문 N쪽 / 전체 M쪽’ 두 가지를 함께 보여 준다 */
   function bookLabel(n) { return n === 5 ? '2주 속성편' : (n + '권'); }
@@ -2864,6 +2883,7 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     return body ? ('본문 ' + body + '쪽 / 전체 ' + tot + '쪽') : ('전체 ' + tot + '쪽');
   }
 
+  /* v4 표지에는 제목·권수·로고가 인쇄돼 있어 글자 오버레이를 올리지 않는다 */
   function bookHTML(b) {
     var s = BOOK3D[b.book];
     if (!s) return '';
@@ -2874,17 +2894,67 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
       '<span class="bkbtn-3d">' +
         '<span class="bkbtn-spine" aria-hidden="true"></span>' +
         '<span class="bkbtn-cover">' +
-          '<img src="' + s.cover + '" alt="AI 교육과정 책 표지" decoding="async">' +
-          '<span class="bkbtn-shade" aria-hidden="true"></span>' +
-          '<span class="bkbtn-brand">DY에듀랩 × 최강본부<i></i></span>' +
-          '<span class="bkbtn-badge">' + s.badge + '</span>' +
-          '<span class="bkbtn-title"><b>' + s.tl[0] + '</b><b>' + s.tl[1] + '</b></span>' +
-          '<span class="bkbtn-publisher">발행인 최강본부 · 박도현</span>' +
-          '<span class="bkbtn-foot"><i></i><span>' + tot + '개 · <b>' + dn + ' / ' + tot + '</b></span><span class="bkbtn-pg">' + pgTx + '</span></span>' +
+          '<img src="' + s.cover + '" alt="' + b.book + '권 ' + esc(b.name) + ' 책 표지" decoding="async">' +
         '</span>' +
         '<span class="bkbtn-pages" aria-hidden="true"></span>' +
       '</span>' +
     '</button>';
+  }
+
+  /* 표지 아래 캡션 — 진행률·쪽수만 작게 (표지는 가리지 않는다) */
+  function bookCapHTML(b) {
+    var tot = b.chapters.length;
+    var dn = b.chapters.filter(function(c){ return isDone(c.id); }).length;
+    var pgTx = pagesLabel(b.book) || ('전체 ' + b.pages + '쪽');
+    return '<div class="bk-cap">' +
+      '<span><b>' + b.book + '권</b> · ' + tot + '개 · <b>' + dn + ' / ' + tot + '</b></span>' +
+      '<span class="bk-cap-sub">' + esc(pgTx) + '</span>' +
+    '</div>';
+  }
+
+  /* 2주 속성편 — 6권 매대의 다섯째 칸 (누르면 바로 열림) */
+  function fastBookHTML() {
+    var fdone = F14.list.filter(function(c){ return isDone(c.id); }).length;
+    var ftot = F14.list.length || 14;
+    var fpg = pagesLabel(5) || '본문 58쪽 / 전체 69쪽';
+    return '<button type="button" class="bkbtn bkbtn-fast" id="fastBook" data-fast="1" style="--sp:#8A1612;--ac:#C22A20" aria-label="2주 속성편 《AI 2주 속성편 — 매니아 실전 14일》 — 본문 58쪽 / 전체 69쪽, 매니아 실전">' +
+      '<span class="bkbtn-3d">' +
+        '<span class="bkbtn-spine" aria-hidden="true"></span>' +
+        '<span class="bkbtn-cover">' +
+          '<img src="' + FAST_STYLE.cover + '" alt="2주 속성편 실전 14일 책 표지" decoding="async">' +
+        '</span>' +
+        '<span class="bkbtn-pages" aria-hidden="true"></span>' +
+      '</span>' +
+    '</button>' +
+    '<div class="bk-cap">' +
+      '<span><b>2주 속성편</b> · <b id="fastDoneN">' + fdone + ' / ' + ftot + '</b></span>' +
+      '<span class="bk-cap-sub" id="fastBookPg">' + esc(fpg) + '</span>' +
+      '<button type="button" class="bk-cap-btn" id="fastOpen">펼쳐 보기 ›</button>' +
+    '</div>';
+  }
+
+  /* 6권 기출문제집 — 누르면 모의시험·자격시험 허브(exam 화면)로 이동 */
+  function examBookHTML() {
+    var tracks = bookExamTracks();
+    var tq = 0; tracks.forEach(function (t) { tq += t.qs.length; });
+    var mock = 0;
+    try { mock = examAll().length; } catch (e) {}
+    var n = tracks.length || 7;
+    var tot = (tq + mock) || 247;
+    return '<button type="button" class="bkbtn bkbtn-exam" id="examBookCard" data-examhub="1" style="--sp:#16264F;--ac:#C9A24A" aria-label="6권 한 권으로 끝내는 AI 자격 기출문제집 — 책별 자격시험 ' + n + '세트 ' + (tq || 217) + '문항과 종합 모의시험 ' + (mock || 30) + '문항, 시험 허브 열기">' +
+      '<span class="bkbtn-3d">' +
+        '<span class="bkbtn-spine" aria-hidden="true"></span>' +
+        '<span class="bkbtn-cover">' +
+          '<img src="' + EXAM_COVER + '" alt="한 권으로 끝내는 AI 자격 기출문제집 책 표지" decoding="async">' +
+        '</span>' +
+        '<span class="bkbtn-pages" aria-hidden="true"></span>' +
+      '</span>' +
+    '</button>' +
+    '<div class="bk-cap">' +
+      '<span><b>6권</b> · 기출문제집 · <b>' + tot + '문항</b></span>' +
+      '<span class="bk-cap-sub">자격시험 ' + n + '세트 · 모의시험 ' + (mock || 30) + '문항</span>' +
+      '<button type="button" class="bk-cap-btn" data-examhub="1">시험 보기 ›</button>' +
+    '</div>';
   }
 
   function miniBookHTML(bno) {
@@ -2897,14 +2967,15 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
   }
 
   function renderBooks() {
-    var a = $('#shelfRowA'), b2 = $('#shelfRowB');
-    if (!a || !b2) return;
+    var row = $('#shelfRowAll');
+    if (!row) return;
     function cell(b) {
       /* 책 영역에는 시험 배지를 붙이지 않는다 — 시험은 홈 아래 ② 구역 한 곳에서만 안내 */
-      return '<div class="shelf-cell">' + bookHTML(b) + '</div>';
+      return '<div class="shelf-cell">' + bookHTML(b) + bookCapHTML(b) + '</div>';
     }
-    a.innerHTML = BOOKS.filter(function(b){ return b.book === 1 || b.book === 2; }).map(cell).join('');
-    b2.innerHTML = BOOKS.filter(function(b){ return b.book === 3 || b.book === 4; }).map(cell).join('');
+    row.innerHTML = BOOKS.filter(function(b){ return b.book >= 1 && b.book <= 4; }).map(cell).join('') +
+      '<div class="shelf-cell shelf-cell-fast">' + fastBookHTML() + '</div>' +
+      '<div class="shelf-cell shelf-cell-exam">' + examBookHTML() + '</div>';
     /* ② 시험 구역: 자격검정시험 바로가기 칩(7개) */
     var qj = $('#exJumpShelf');
     if (qj) qj.innerHTML = quickJumpHTML(true);
@@ -4596,6 +4667,12 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     window.scrollTo(0, 0);
   }
 
+  function openExamHub() {
+    BEX.trackId = null; BEX.screen = null; BEX.list = []; BEX.result = null; BEX.idx = 0; BEX.answers = []; BEX.plan = null;
+    EXAM.screen = 'start';
+    switchTab('exam');
+  }
+
   /* ── 탭 ── */
   function switchTab(tab) {
     state.tab = tab;
@@ -4657,6 +4734,7 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     if (!t || !t.closest) return;
     var tabBtn = t.closest('[data-tab]');
     if (tabBtn) { switchTab(tabBtn.getAttribute('data-tab')); return; }
+    if (t.closest('[data-examhub]')) { openExamHub(); return; }
     var exModeBtn = t.closest('[data-exmode]');
     if (exModeBtn) { startExam(exModeBtn.getAttribute('data-exmode')); return; }
     var exOptBtn = t.closest('[data-exopt]');
@@ -4802,11 +4880,12 @@ html, body { max-width: 100% !important; overflow-x: hidden !important; }
     });
   }
   function setHashFromClick(e){
-    var t=e.target.closest && e.target.closest('[data-tab],[data-book],[data-bookexam],#backToShelf');
+    var t=e.target.closest && e.target.closest('[data-tab],[data-book],[data-bookexam],[data-examhub],#backToShelf');
     if(!t) return;
     var h='#shelf';
     if(t.id==='backToShelf') h='#shelf';
     else if(t.hasAttribute('data-tab')) h='#tab='+encodeURIComponent(t.getAttribute('data-tab'));
+    else if(t.hasAttribute('data-examhub')) h='#tab=exam';
     else if(t.hasAttribute('data-book')) h='#book='+encodeURIComponent(t.getAttribute('data-book'));
     else if(t.hasAttribute('data-bookexam')) h='#exam='+encodeURIComponent(t.getAttribute('data-bookexam'));
     if(location.hash!==h) history.pushState({edu:h},'',h);
